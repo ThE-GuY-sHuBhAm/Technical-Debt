@@ -40,7 +40,7 @@ export default function Home() {
         <h1>Analyse a repository</h1>
         <p className="muted">
           Enter a public GitHub repository. TDEA clones it, measures every Python file at
-          each analysed commit and stores the results on this computer.
+          each analysed commit and stores the results so you can revisit them.
         </p>
         <form className="form" onSubmit={submit} noValidate>
           <label htmlFor="url">GitHub Repository URL</label>

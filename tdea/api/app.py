@@ -19,6 +19,7 @@ Run locally with ``tdea serve`` (cli.py) or ``flask --app tdea.api.app run``.
 from __future__ import annotations
 
 import logging
+import os
 from pathlib import Path
 
 from flask import Flask, jsonify, send_from_directory
@@ -34,12 +35,14 @@ DASHBOARD_DIST = Path(__file__).resolve().parent / "dashboard"
 
 
 def create_app(service: AnalysisService | None = None, *,
-               store_path: Path | str = DEFAULT_PRODUCT_STORE,
+               store_path: Path | str | None = None,
                dashboard_dist: Path | str = DASHBOARD_DIST) -> Flask:
-    """Return the TDEA web application, using ``service`` or a new one over ``store_path``."""
+    """Return the web app, using ``service`` or a store path/``DATABASE_URL``."""
     app = Flask(__name__, static_folder=None)
-    app.config["TDEA_SERVICE"] = (service if service is not None
-                                  else AnalysisService(ProductStore(store_path)))
+    database = store_path or os.environ.get("DATABASE_URL") or DEFAULT_PRODUCT_STORE
+    app.config["TDEA_SERVICE"] = (
+        service if service is not None else AnalysisService(
+            ProductStore(database)))
     app.config["TDEA_DASHBOARD"] = Path(dashboard_dist)
     app.json.sort_keys = False
     app.register_blueprint(api)
@@ -83,6 +86,11 @@ def create_app(service: AnalysisService | None = None, *,
         if (folder / path).is_file():
             return send_from_directory(folder, path)
         return send_from_directory(folder, "index.html")  # client-side routes
+
+    @app.get("/healthz")
+    def _health():
+        """Report process liveness without waking an idle hosted database."""
+        return jsonify({"status": "ok"})
 
     return app
 
