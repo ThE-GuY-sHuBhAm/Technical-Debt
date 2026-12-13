@@ -19,7 +19,8 @@ The thread clones, samples and analyses (ProductEngine), aggregates and scores e
 commit (scoring) and stores everything in one transaction (ProductStore.complete,
 NFR-08). Progress (FR-18) is kept in memory per repository: an integer percentage after
 every commit and the commit being processed. Every run appends one audit line to
-``audit.log`` beside tdea.db (FR-23): URL, start and completion times, commits requested
+``audit.log`` beside the local tdea.db, or sends it to the service log stream when the
+product store is PostgreSQL (FR-23): URL, start and completion times, commits requested
 and processed, per-file errors and the outcome; never a token.
 
 A failure inside the run is stored as the repository's three-part error (status Error);
@@ -310,8 +311,12 @@ class AnalysisService:
         return update
 
     def _audit(self, entry: dict[str, object]) -> None:
-        """Append one FR-23 audit line beside tdea.db."""
-        path = self._store.path.parent / AUDIT_FILE
+        """Append one audit line locally or send it to the deployment log stream."""
+        store_path = self._store.path
+        if store_path is None:
+            LOGGER.info("Analysis audit: %s", json.dumps(entry, sort_keys=True))
+            return
+        path = store_path.parent / AUDIT_FILE
         try:
             with path.open("a", encoding="utf-8") as handle:
                 handle.write(json.dumps(entry, sort_keys=True) + "\n")

@@ -1,0 +1,367 @@
+{
+  "date": "2026-11-11T03:47:21+00:00",
+  "python": "3.11.9",
+  "package": "tdea",
+  "size": {
+    "loc": 12892,
+    "lloc": 8511,
+    "sloc": 8223,
+    "comments": 134,
+    "multi": 1614,
+    "blank": 2167,
+    "single_comments": 888,
+    "files": 69,
+    "nonempty_files": 62,
+    "classes": 245,
+    "functions": 296,
+    "methods": 369
+  },
+  "size_by_layer": {
+    "(package root)": {
+      "loc": 8,
+      "lloc": 2,
+      "sloc": 1,
+      "comments": 0,
+      "multi": 5,
+      "blank": 2,
+      "single_comments": 0,
+      "files": 1,
+      "classes": 0,
+      "functions": 0,
+      "methods": 0
+    },
+    "aggregator": {
+      "loc": 4812,
+      "lloc": 3263,
+      "sloc": 3261,
+      "comments": 61,
+      "multi": 491,
+      "blank": 748,
+      "single_comments": 312,
+      "files": 17,
+      "classes": 85,
+      "functions": 99,
+      "methods": 130
+    },
+    "analyzer": {
+      "loc": 5736,
+      "lloc": 3801,
+      "sloc": 3456,
+      "comments": 53,
+      "multi": 849,
+      "blank": 1011,
+      "single_comments": 420,
+      "files": 33,
+      "classes": 130,
+      "functions": 114,
+      "methods": 188
+    },
+    "api": {
+      "loc": 1055,
+      "lloc": 624,
+      "sloc": 687,
+      "comments": 14,
+      "multi": 118,
+      "blank": 179,
+      "single_comments": 71,
+      "files": 7,
+      "classes": 6,
+      "functions": 55,
+      "methods": 13
+    },
+    "git_handler": {
+      "loc": 1281,
+      "lloc": 821,
+      "sloc": 818,
+      "comments": 6,
+      "multi": 151,
+      "blank": 227,
+      "single_comments": 85,
+      "files": 11,
+      "classes": 24,
+      "functions": 28,
+      "methods": 38
+    }
+  },
+  "complexity": {
+    "blocks": 658,
+    "average": 3.21,
+    "max": {
+      "file": "tdea\\aggregator\\analysis_service.py",
+      "layer": "aggregator",
+      "name": "AnalysisService._submit",
+      "line": 154,
+      "cc": 23
+    },
+    "ranks": {
+      "A": 548,
+      "B": 82,
+      "C": 27,
+      "D": 1,
+      "E": 0,
+      "F": 0
+    },
+    "decision_points": 1452,
+    "over_10": 28,
+    "top_blocks": [
+      {
+        "file": "tdea\\aggregator\\analysis_service.py",
+        "layer": "aggregator",
+        "name": "AnalysisService._submit",
+        "line": 154,
+        "cc": 23
+      },
+      {
+        "file": "tdea\\analyzer\\research\\rg1\\disappearance.py",
+        "layer": "analyzer",
+        "name": "DisappearanceClassifier.classify",
+        "line": 166,
+        "cc": 18
+      },
+      {
+        "file": "tdea\\analyzer\\research\\rg10\\execution.py",
+        "layer": "analyzer",
+        "name": "ExecutionResultMatcher.consistent_tests",
+        "line": 154,
+        "cc": 17
+      },
+      {
+        "file": "tdea\\analyzer\\research\\rg1\\introduction.py",
+        "layer": "analyzer",
+        "name": "IntroductionDetector.detect",
+        "line": 154,
+        "cc": 16
+      },
+      {
+        "file": "tdea\\api\\cli.py",
+        "layer": "api",
+        "name": "main",
+        "line": 139,
+        "cc": 16
+      },
+      {
+        "file": "tdea\\aggregator\\scoring.py",
+        "layer": "aggregator",
+        "name": "aggregate",
+        "line": 138,
+        "cc": 15
+      },
+      {
+        "file": "tdea\\analyzer\\product_metrics.py",
+        "layer": "analyzer",
+        "name": "PylintCounter.count",
+        "line": 167,
+        "cc": 14
+      },
+      {
+        "file": "tdea\\analyzer\\research\\profile.py",
+        "layer": "analyzer",
+        "name": "_interpret",
+        "line": 350,
+        "cc": 14
+      }
+    ],
+    "top_modules": [
+      {
+        "file": "tdea\\analyzer\\research\\rg10\\bundle.py",
+        "total_cc": 184
+      },
+      {
+        "file": "tdea\\aggregator\\run_file.py",
+        "total_cc": 146
+      },
+      {
+        "file": "tdea\\aggregator\\research_job.py",
+        "total_cc": 86
+      },
+      {
+        "file": "tdea\\aggregator\\scoring.py",
+        "total_cc": 86
+      },
+      {
+        "file": "tdea\\analyzer\\research\\profile.py",
+        "total_cc": 72
+      },
+      {
+        "file": "tdea\\analyzer\\research\\rg1\\disappearance.py",
+        "total_cc": 71
+      },
+      {
+        "file": "tdea\\aggregator\\analysis_service.py",
+        "total_cc": 67
+      },
+      {
+        "file": "tdea\\aggregator\\research_export.py",
+        "total_cc": 62
+      }
+    ],
+    "by_layer": {
+      "aggregator": {
+        "blocks": 228,
+        "average": 3.12,
+        "max": 23
+      },
+      "analyzer": {
+        "blocks": 300,
+        "average": 3.39,
+        "max": 18
+      },
+      "api": {
+        "blocks": 64,
+        "average": 2.52,
+        "max": 16
+      },
+      "git_handler": {
+        "blocks": 66,
+        "average": 3.32,
+        "max": 14
+      }
+    }
+  },
+  "maintainability": {
+    "average": 62.14,
+    "lowest": [
+      {
+        "file": "tdea\\analyzer\\research\\rg10\\bundle.py",
+        "layer": "analyzer",
+        "mi": 14.53
+      },
+      {
+        "file": "tdea\\aggregator\\run_file.py",
+        "layer": "aggregator",
+        "mi": 21.26
+      },
+      {
+        "file": "tdea\\aggregator\\research_models.py",
+        "layer": "aggregator",
+        "mi": 35.86
+      },
+      {
+        "file": "tdea\\aggregator\\research_job.py",
+        "layer": "aggregator",
+        "mi": 37.01
+      },
+      {
+        "file": "tdea\\aggregator\\research_export.py",
+        "layer": "aggregator",
+        "mi": 37.82
+      },
+      {
+        "file": "tdea\\aggregator\\scoring.py",
+        "layer": "aggregator",
+        "mi": 38.7
+      }
+    ],
+    "bands": {
+      "below_25": 2,
+      "25_to_65": 34,
+      "above_65": 26
+    },
+    "by_layer": {
+      "(package root)": 100.0,
+      "aggregator": 51.47,
+      "analyzer": 64.94,
+      "api": 62.65,
+      "git_handler": 66.99
+    }
+  },
+  "docstrings": {
+    "items": 654,
+    "documented": 652,
+    "percent": 99.7
+  },
+  "test_code": {
+    "files": 106,
+    "loc": 20166,
+    "sloc": 13677,
+    "test_functions": 889
+  },
+  "git": {
+    "commit_hash": "a08c750b2d66c8e2d525f59e0a53c585cc88c1d2",
+    "total_commits": 46,
+    "package_commits": 27,
+    "first_commit": "2026-10-07T22:34:33+05:30",
+    "last_commit": "2026-10-24T00:30:34+05:30",
+    "authors": 2,
+    "lines_added": 15969,
+    "lines_deleted": 545,
+    "churn": 16514,
+    "weeks": 2.3,
+    "commits_per_week": 11.81,
+    "most_changed_files": [
+      [
+        "tdea/api/cli.py",
+        9
+      ],
+      [
+        "tdea/aggregator/research_service.py",
+        8
+      ],
+      [
+        "tdea/aggregator/analysis_service.py",
+        6
+      ],
+      [
+        "tdea/git_handler/local_repository.py",
+        6
+      ],
+      [
+        "tdea/analyzer/research/engine.py",
+        5
+      ],
+      [
+        "tdea/api/app.py",
+        5
+      ],
+      [
+        "tdea/api/routes.py",
+        5
+      ],
+      [
+        "tdea/aggregator/scoring.py",
+        4
+      ]
+    ]
+  },
+  "pylint": {
+    "files": 69,
+    "average": 9.82,
+    "lowest": [
+      {
+        "file": "tdea\\aggregator\\lock.py",
+        "score": 9.0
+      },
+      {
+        "file": "tdea\\analyzer\\radon_analyzer.py",
+        "score": 9.0
+      },
+      {
+        "file": "tdea\\analyzer\\research\\rg1\\package_filter.py",
+        "score": 9.09
+      },
+      {
+        "file": "tdea\\aggregator\\research_models.py",
+        "score": 9.3
+      },
+      {
+        "file": "tdea\\aggregator\\rg10_job.py",
+        "score": 9.33
+      },
+      {
+        "file": "tdea\\aggregator\\lint_cache.py",
+        "score": 9.4
+      }
+    ],
+    "below_8": [],
+    "messages": {
+      "fatal": 0,
+      "error": 2,
+      "warning": 0,
+      "refactor": 97,
+      "convention": 12,
+      "info": 0
+    }
+  },
+  "junit": null,
+  "coverage": null
+}

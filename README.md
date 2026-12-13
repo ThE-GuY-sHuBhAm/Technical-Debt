@@ -55,6 +55,13 @@ The dashboard sections are Repository Overview, Metric Trends (five charts), Hig
 Files, Commit History (with a per-file drill-down for any commit), Export (CSV and PDF)
 and Research Comparison.
 
+### Public interview demo
+
+For the small no-cost Render setup, see [the deployment guide](docs/render-free-demo.md).
+It runs the existing dashboard and API, uses Neon PostgreSQL for persistent product
+results, and accepts any public GitHub repository URL. The local SQLite default and
+separate RG1/RG10 research stores remain unchanged.
+
 `tdea serve --host` and `--port` change the address. The server is Flask's built-in
 server, meant for one user on the same computer.
 

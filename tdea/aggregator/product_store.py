@@ -1,8 +1,9 @@
-"""ProductStore: tdea.db, the SQLite product store (FR-19 to FR-21, NFR-08; sprint 23 Oct).
+"""ProductStore: the isolated product store (FR-19 to FR-21, NFR-08; sprint 23 Oct).
 
-The file holds the four product entities alone (product_models); opening a file with
-any other table is refused, so it never mixes with research.db or lintcache.db. Foreign
-keys are enforced. Results survive restarts because they live in the file (FR-20).
+The local SQLite file or hosted PostgreSQL database holds the four product entities
+alone (product_models); opening a store with any other table is refused, so it never
+mixes with research.db or lintcache.db. Foreign keys are enforced. Results survive
+restarts because they live in the store (FR-20).
 
 Transactions (NFR-08): the repository row is written when an analysis starts (status
 Running) and every commit, file metric and aggregate of a finished analysis is written
@@ -25,8 +26,8 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
-from sqlalchemy import delete, null, select
-from sqlalchemy.engine import Engine
+from sqlalchemy import create_engine, delete, inspect, null, select
+from sqlalchemy.engine import Engine, make_url
 from sqlalchemy.orm import Session
 
 from tdea.aggregator.product_models import (COMPLETE, ERROR, PENDING, RUNNING,
@@ -88,16 +89,26 @@ class StoredCommit:
 
 
 class ProductStore:
-    """tdea.db: the four product entities and their transactions."""
+    """The four product entities and their transactions.
+
+    A filesystem path selects SQLite for local use; a PostgreSQL URL selects the
+    hosted product database. Research stores continue to use their separate SQLite
+    implementation.
+    """
 
     def __init__(self, path: Path | str = DEFAULT_PRODUCT_STORE) -> None:
-        """Open or create the product store at ``path``."""
-        self._path = Path(path).expanduser()
-        self._engine: Engine = open_sqlite(self._path, ProductBase.metadata, "product store")
+        """Open or create the product store at a SQLite path or PostgreSQL URL."""
+        if isinstance(path, str) and path.startswith(("postgres://", "postgresql://",
+                                                       "postgresql+psycopg://")):
+            self._path = None
+            self._engine = _open_postgres(path)
+        else:
+            self._path = Path(path).expanduser()
+            self._engine = open_sqlite(self._path, ProductBase.metadata, "product store")
 
     @property
-    def path(self) -> Path:
-        """Return the store's file path."""
+    def path(self) -> Path | None:
+        """Return the SQLite file path, or None when the store is PostgreSQL."""
         return self._path
 
     def close(self) -> None:
@@ -261,6 +272,22 @@ class ProductStore:
             query = query.where(Commit.sha == sha)
         with self.reader() as session:
             return [tuple(row) for row in session.execute(query.order_by(*order))]
+
+
+def _open_postgres(database_url: str) -> Engine:
+    """Open or create the product schema in PostgreSQL, using Psycopg 3."""
+    if database_url.startswith("postgres://"):
+        database_url = "postgresql://" + database_url.removeprefix("postgres://")
+    url = make_url(database_url)
+    if url.drivername == "postgresql":
+        url = url.set(drivername="postgresql+psycopg")
+    engine = create_engine(url, pool_pre_ping=True)
+    extra = sorted(set(inspect(engine).get_table_names()) - set(ProductBase.metadata.tables))
+    if extra:
+        engine.dispose()
+        raise ValueError(f"The product database holds unrelated tables ({', '.join(extra)}).")
+    ProductBase.metadata.create_all(engine)
+    return engine
 
 
 def _commit_row(repository_id: int, item: StoredCommit) -> Commit:
