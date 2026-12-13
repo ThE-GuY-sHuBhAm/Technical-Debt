@@ -1,0 +1,26 @@
+# pack-refs with: peeled fully-peeled sorted 
+00e860de14625fe59769be99cc6f4a387f57e10f refs/heads/claude/determined-pascal-X4VbB
+03328afa516a3b66cc80c72da6c75e3723b7b8ff refs/heads/claude/readme-tip-front
+e6fddc5c58b9d5ea7e44f1c3d0f1c8167a379747 refs/heads/claude/strif-v3.1.0
+f66ba7e7921130d8bd4c3a2ad3f7535845d55343 refs/heads/master
+b8e1b8e68079e4460be5dc078b33fb1b506fc437 refs/heads/tbd-sync
+098ec2a3e0741e6b61e0cbb38cc0e46b60d0f9a8 refs/tags/v0.1.2
+10fd1516c96508fbd315ff351e7294c94b440eef refs/tags/v0.2.0
+29c8de2f737f029a64e1cd6350ff9cb9635c48d2 refs/tags/v0.2.1
+1a96f9a99d744edbbb74d36920b4dd9ffaf49e63 refs/tags/v0.2.2
+0bc9bfe9ce3e04dff76bb80d7ce8705d4f6c4c8c refs/tags/v0.2.3
+d0034cd9b375e19e5816204c852fe0ef616476e0 refs/tags/v1.0.0
+c44332e53f319039705322e2a1e333341d480771 refs/tags/v1.0.0-rc.1
+024d5e801b105f896797f810d8c2f6b9aff92bfd refs/tags/v1.0.0-rc.2
+d4a4b1aa41f8cade4ceb792f9e29ed68c536ff3d refs/tags/v1.0.0-rc.3
+de29115b9caa90564040d2d4b90e9568f29e07a0 refs/tags/v1.0.1
+bcb25ced468e9125c77ed0036a821a98711dcc4b refs/tags/v2.0.0
+bcb25ced468e9125c77ed0036a821a98711dcc4b refs/tags/v2.0.0rc1
+a697728a3e841a0e3a9d8f713d4e01424bd38c2a refs/tags/v2.0.1
+fe26f36f490651881f9875c3f84463a3ea255e0a refs/tags/v2.0.2
+38ba9ad6d69ca3a770fd2d79a51e6cac7fedec52 refs/tags/v2.1.0
+6208b65a9bdcebcaad187cffc576b6797c0da5bc refs/tags/v3.0.0
+f56973316e05a8e66c139c70774c28464db571ac refs/tags/v3.0.0-rc.1
+e892c7dd737d24877447c766dcb9a9680c187eed refs/tags/v3.0.1
+a59a269d631376031f26365c99d336e76f80ed74 refs/tags/v3.0.2
+f66ba7e7921130d8bd4c3a2ad3f7535845d55343 refs/tags/v3.1.0

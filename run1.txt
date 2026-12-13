@@ -1,0 +1,742 @@
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-9.1.1, pluggy-1.6.0 -- C:\Users\Lenovo\Desktop\TDEA\.tdea\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\Lenovo\Desktop\TDEA
+configfile: pyproject.toml
+plugins: platformdirs-4.12.3, cov-7.1.0
+collecting ... collected 296 items
+
+tests/product/test_analysis_engine.py::test_failures_are_isolated_and_the_rest_analysed PASSED [  0%]
+tests/product/test_analysis_engine.py::test_each_failure_is_logged_with_path_commit_and_type_only PASSED [  0%]
+tests/product/test_analysis_engine.py::test_interrupts_are_not_swallowed PASSED [  1%]
+tests/product/test_analysis_service.py::test_fx_s_is_analysed_stored_and_audited PASSED [  1%]
+tests/product/test_analysis_service.py::test_a_second_submission_is_served_from_the_cache PASSED [  1%]
+tests/product/test_analysis_service.py::test_results_survive_a_restart PASSED [  2%]
+tests/product/test_analysis_service.py::test_three_runs_give_identical_csv_values PASSED [  2%]
+tests/product/test_analysis_service.py::test_failing_files_are_isolated_and_counted PASSED [  2%]
+tests/product/test_analysis_service.py::test_a_repository_without_python_is_an_error PASSED [  3%]
+tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[http://gitlab.com/a/b-invalid_url] PASSED [  3%]
+tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[-invalid_url] PASSED [  3%]
+tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[None-invalid_url] PASSED [  4%]
+tests/product/test_analysis_service.py::test_an_inaccessible_repository_is_refused PASSED [  4%]
+tests/product/test_analysis_service.py::test_a_second_analysis_is_rejected_while_one_runs PASSED [  4%]
+tests/product/test_analysis_service.py::test_an_interrupted_analysis_leaves_no_commit_records PASSED [  5%]
+tests/product/test_analysis_service.py::test_a_run_left_running_is_marked_interrupted_on_restart PASSED [  5%]
+tests/product/test_analysis_service.py::test_two_repositories_in_sequence_for_comparison PASSED [  5%]
+tests/product/test_analysis_service.py::test_the_second_repository_of_a_pair_is_pending_until_its_turn PASSED [  6%]
+tests/product/test_analysis_service.py::test_a_cancelled_analysis_stops_and_stores_nothing PASSED [  6%]
+tests/product/test_commit_info.py::test_hash_and_author_match_git_log PASSED [  6%]
+tests/product/test_commit_info.py::test_message_keeps_its_first_72_characters PASSED [  7%]
+tests/product/test_commit_info.py::test_author_time_is_iso_8601_utc PASSED [  7%]
+tests/product/test_commit_info.py::test_added_modified_and_deleted_files PASSED [  7%]
+tests/product/test_commit_info.py::test_root_commit_lists_every_file_as_added PASSED [  8%]
+tests/product/test_commit_info.py::test_rename_is_a_deletion_and_an_addition PASSED [  8%]
+tests/product/test_commit_info.py::test_merge_commit_has_no_changed_files PASSED [  8%]
+tests/product/test_commit_info.py::test_to_utc_keeps_the_instant PASSED  [  9%]
+tests/product/test_fx_product.py::test_fx_s_has_12_commits_and_3_branches PASSED [  9%]
+tests/product/test_fx_product.py::test_fx_s_carries_the_commit_history_cases PASSED [  9%]
+tests/product/test_fx_product.py::test_fx_s_is_identical_on_every_build PASSED [ 10%]
+tests/product/test_fx_product.py::test_fx_err_holds_the_four_failing_files PASSED [ 10%]
+tests/product/test_github_client.py::test_public_non_empty_repository_passes PASSED [ 10%]
+tests/product/test_github_client.py::test_request_goes_to_the_frozen_endpoint_over_https PASSED [ 11%]
+tests/product/test_github_client.py::test_no_token_means_no_authorization_header PASSED [ 11%]
+tests/product/test_github_client.py::test_token_is_sent_once_and_not_kept PASSED [ 11%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome0-ErrorCode.NOT_FOUND-Repository not found] PASSED [ 12%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome1-ErrorCode.NOT_ACCESSIBLE-Repository not accessible] PASSED [ 12%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome2-ErrorCode.RATE_LIMITED-GitHub rate limit reached] PASSED [ 12%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome3-ErrorCode.RATE_LIMITED-GitHub rate limit reached] PASSED [ 13%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome4-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub] PASSED [ 13%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome5-ErrorCode.PRIVATE_REPOSITORY-Repository not accessible] PASSED [ 13%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome6-ErrorCode.EMPTY_REPOSITORY-Empty repository] PASSED [ 14%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome7-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub] PASSED [ 14%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome8-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub] PASSED [ 14%]
+tests/product/test_github_client.py::test_failures_are_structured[not json-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub] PASSED [ 15%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome10-ErrorCode.NETWORK-GitHub unreachable] PASSED [ 15%]
+tests/product/test_github_client.py::test_failures_are_structured[outcome11-ErrorCode.NETWORK-GitHub unreachable] PASSED [ 15%]
+tests/product/test_github_client.py::test_not_found_names_both_likely_causes PASSED [ 16%]
+tests/product/test_github_client.py::test_rejected_token_is_never_echoed PASSED [ 16%]
+tests/product/test_github_client.py::test_real_urlopen_is_stopped_by_the_network_guard PASSED [ 16%]
+tests/product/test_github_live.py::test_a_public_repository_passes_the_check SKIPPED [ 17%]
+tests/product/test_github_live.py::test_a_missing_repository_is_not_found SKIPPED [ 17%]
+tests/product/test_github_live.py::test_a_rejected_token_is_an_authentication_failure SKIPPED [ 17%]
+tests/product/test_github_live.py::test_the_web_api_reports_a_missing_repository SKIPPED [ 18%]
+tests/product/test_github_live.py::test_tc142_full_analysis_contacts_only_github SKIPPED [ 18%]
+tests/product/test_live_trace_parser.py::test_connections_are_read_from_strace_lines PASSED [ 18%]
+tests/product/test_local_repository.py::test_clone_is_complete_with_all_branches PASSED [ 19%]
+tests/product/test_local_repository.py::test_history_matches_git_log PASSED [ 19%]
+tests/product/test_local_repository.py::test_cleanup_after_success PASSED [ 19%]
+tests/product/test_local_repository.py::test_cleanup_after_forced_mid_clone_failure PASSED [ 20%]
+tests/product/test_local_repository.py::test_cleanup_after_real_git_failure PASSED [ 20%]
+tests/product/test_local_repository.py::test_cleanup_after_exception_inside_the_context PASSED [ 20%]
+tests/product/test_local_repository.py::test_cleanup_removes_read_only_files_and_is_repeatable PASSED [ 21%]
+tests/product/test_local_repository.py::test_github_clone_uses_https_and_no_token PASSED [ 21%]
+tests/product/test_local_repository.py::test_history_and_double_clone_need_the_right_state PASSED [ 21%]
+tests/product/test_local_repository_metadata.py::test_clone_records_source_and_clone_time_in_utc PASSED [ 22%]
+tests/product/test_local_repository_metadata.py::test_default_clock_is_the_current_utc_time PASSED [ 22%]
+tests/product/test_local_repository_metadata.py::test_naive_clock_is_refused_and_the_clone_removed PASSED [ 22%]
+tests/product/test_local_repository_metadata.py::test_repository_needs_a_clone PASSED [ 23%]
+tests/product/test_product_metrics.py::test_up_to_100_commits_are_all_analysed PASSED [ 23%]
+tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[101-2-expected0] PASSED [ 23%]
+tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[101-3-expected1] PASSED [ 24%]
+tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[150-1-expected2] PASSED [ 24%]
+tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[250-100-expected3] PASSED [ 25%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[0] PASSED [ 25%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[-1] PASSED [ 25%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[1.5] PASSED [ 26%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[2] PASSED [ 26%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[True] PASSED [ 26%]
+tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[None] PASSED [ 27%]
+tests/product/test_product_metrics.py::test_radon_raw_cc_and_mi_per_file PASSED [ 27%]
+tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[-EmptyFile] PASSED [ 27%]
+tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[def broken(:\n    return 1\n-SyntaxError] PASSED [ 28%]
+tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[NAME = "caf\xe9"\n-SyntaxError] PASSED [ 28%]
+tests/product/test_product_metrics.py::test_smell_density_and_file_cc PASSED [ 28%]
+tests/product/test_product_metrics.py::test_pylint_counts_by_category_in_isolation PASSED [ 29%]
+tests/product/test_radon_analyzer.py::test_sloc_is_radons_own_figure PASSED [ 29%]
+tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\n] PASSED [ 29%]
+tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\r\n] PASSED [ 30%]
+tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\r] PASSED [ 30%]
+tests/product/test_radon_analyzer.py::test_pep263_and_bom_decoding PASSED [ 30%]
+tests/product/test_radon_analyzer.py::test_empty_and_docstring_only_files_have_zero_sloc PASSED [ 31%]
+tests/product/test_radon_analyzer.py::test_undecodable_source_raises PASSED [ 31%]
+tests/product/test_scoring.py::test_aggregate_means_over_functions_and_files PASSED [ 31%]
+tests/product/test_scoring.py::test_min_max_normalisation_and_constant_metric PASSED [ 32%]
+tests/product/test_scoring.py::test_debt_score_delta_and_class_by_hand PASSED [ 32%]
+tests/product/test_scoring.py::test_classification_thresholds[5.0-Stable] PASSED [ 32%]
+tests/product/test_scoring.py::test_classification_thresholds[5.000001-Debt Spike] PASSED [ 33%]
+tests/product/test_scoring.py::test_classification_thresholds[-5.0-Stable] PASSED [ 33%]
+tests/product/test_scoring.py::test_classification_thresholds[-5.01-Refactoring Drop] PASSED [ 33%]
+tests/product/test_scoring.py::test_classification_thresholds[0.0-Stable] PASSED [ 34%]
+tests/product/test_scoring.py::test_patterns_need_their_run_lengths PASSED [ 34%]
+tests/product/test_scoring.py::test_high_risk_ranking_dominant_metric_and_terciles PASSED [ 34%]
+tests/product/test_scoring.py::test_trend_and_summary PASSED             [ 35%]
+tests/product/test_scoring.py::test_statistics_for_the_report PASSED     [ 35%]
+tests/product/test_url_validator.py::test_pattern_is_the_srs_pattern PASSED [ 35%]
+tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/psf/requests] PASSED [ 36%]
+tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/psf/requests/] PASSED [ 36%]
+tests/product/test_url_validator.py::test_valid_urls_are_accepted[http://github.com/psf/requests] PASSED [ 36%]
+tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/my.org-1/repo_name.v2] PASSED [ 37%]
+tests/product/test_url_validator.py::test_http_input_is_only_ever_used_over_https PASSED [ 37%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://gitlab.com/gitlab-org/gitlab-not a github.com address] PASSED [ 37%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[github.com/psf/requests-does not start with https://github.com/] PASSED [ 38%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf-<owner>/<repo>] PASSED [ 38%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests/tree/main-<owner>/<repo>] PASSED [ 38%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[-No repository URL] PASSED [ 39%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests\n-<owner>/<repo>] PASSED [ 39%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests?tab=readme-<owner>/<repo>] PASSED [ 39%]
+tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[ftp://github.com/psf/requests-does not start with https://github.com/] PASSED [ 40%]
+tests/product/test_url_validator.py::test_non_string_input_is_rejected PASSED [ 40%]
+tests/product/test_workbook_backend_cases.py::test_tc017_tc018_clone_has_every_commit_and_branch PASSED [ 40%]
+tests/product/test_workbook_backend_cases.py::test_tc020_tc022_stored_hashes_and_authors_equal_git_log PASSED [ 41%]
+tests/product/test_workbook_backend_cases.py::test_tc021_message_of_120_characters_is_stored_as_72 PASSED [ 41%]
+tests/product/test_workbook_backend_cases.py::test_tc023_commit_time_is_stored_in_utc PASSED [ 41%]
+tests/product/test_workbook_backend_cases.py::test_tc024_changed_files_of_the_add_modify_delete_commit PASSED [ 42%]
+tests/product/test_workbook_backend_cases.py::test_tc032_temporary_clone_is_gone_after_the_analysis PASSED [ 42%]
+tests/product/test_workbook_backend_cases.py::test_tc019_connection_lost_during_the_clone PASSED [ 42%]
+tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[2] PASSED [ 43%]
+tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[6] PASSED [ 43%]
+tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[12] PASSED [ 43%]
+tests/product/test_workbook_backend_cases.py::test_tc031_deleted_file_has_rows_only_while_it_exists PASSED [ 44%]
+tests/product/test_workbook_backend_cases.py::test_tc055_four_tables_with_the_fr19_keys PASSED [ 44%]
+tests/product/test_workbook_backend_cases.py::test_tc056_no_orphaned_records PASSED [ 44%]
+tests/product/test_workbook_backend_cases.py::test_tc057_second_aggregate_row_for_a_commit_is_refused PASSED [ 45%]
+tests/product/test_workbook_backend_cases.py::test_tc058_tc109_results_and_exports_after_a_restart PASSED [ 45%]
+tests/product/test_workbook_backend_cases.py::test_tc064_resubmission_is_served_from_the_cache_within_3_seconds PASSED [ 45%]
+tests/product/test_workbook_backend_cases.py::test_tc065_a_new_url_runs_the_full_pipeline PASSED [ 46%]
+tests/product/test_workbook_backend_cases.py::test_tc066_audit_entry_of_fx_err PASSED [ 46%]
+tests/product/test_workbook_backend_cases.py::test_tc059_metrics_belong_to_the_repository_asked_for PASSED [ 46%]
+tests/product/test_workbook_backend_cases.py::test_tc060_metrics_of_one_commit PASSED [ 47%]
+tests/product/test_workbook_backend_cases.py::test_tc061_metrics_of_one_file_in_commit_order PASSED [ 47%]
+tests/product/test_workbook_backend_cases.py::test_tc062_one_metric_type_only PASSED [ 47%]
+tests/product/test_workbook_backend_cases.py::test_tc063_unknown_commit_is_a_structured_not_found PASSED [ 48%]
+tests/product/test_workbook_backend_cases.py::test_tc103_pdf_has_metadata_timeline_and_top_10 PASSED [ 48%]
+tests/product/test_workbook_backend_cases.py::test_tc104_pdf_statistics_match_the_csv PASSED [ 48%]
+tests/product/test_workbook_backend_cases.py::test_tc104_standard_deviation_as_pandas_describe XFAIL [ 49%]
+tests/product/test_workbook_backend_cases.py::test_tc105_pdf_patterns_and_methodology PASSED [ 49%]
+tests/product/test_workbook_backend_cases.py::test_tc107_fx_m_csv_has_50_rows_equal_to_the_database PASSED [ 50%]
+tests/product/test_workbook_backend_cases.py::test_tc108_author_with_a_comma_stays_in_one_cell PASSED [ 50%]
+tests/product/test_workbook_backend_cases.py::test_tc110_export_of_an_unknown_repository PASSED [ 50%]
+tests/product/test_workbook_backend_cases.py::test_tc114_each_repository_has_its_own_rows PASSED [ 51%]
+tests/product/test_workbook_backend_cases.py::test_tc120_unequal_lengths_give_15_rows_with_blanks PASSED [ 51%]
+tests/product/test_workbook_backend_cases.py::test_tc125_every_endpoint_p95_within_2_seconds PASSED [ 51%]
+tests/product/test_workbook_backend_cases.py::test_tc127_five_corrupt_files_among_45_valid PASSED [ 52%]
+tests/product/test_workbook_backend_cases.py::test_tc128_three_fx_m_runs_give_the_same_csv_md5 PASSED [ 52%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[non-GitHub host] PASSED [ 52%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[missing protocol] PASSED [ 53%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[empty URL] PASSED [ 53%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[owner-only URL] PASSED [ 53%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[non-existent repository] PASSED [ 54%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[private repository] PASSED [ 54%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[empty repository] PASSED [ 54%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[invalid PAT] PASSED [ 55%]
+tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[N = 0] PASSED [ 55%]
+tests/product/test_workbook_backend_cases.py::test_tc129_repository_without_python_is_refused_only_after_the_clone PASSED [ 55%]
+tests/product/test_workbook_backend_cases.py::test_tc130_killed_during_analysis_leaves_a_consistent_database PASSED [ 56%]
+tests/product/test_workbook_backend_cases.py::test_tc015_tc141_token_is_not_stored_anywhere PASSED [ 56%]
+tests/product/test_workbook_cases.py::test_tc034_loc_metrics_match_the_case_and_radon_cli PASSED [ 56%]
+tests/product/test_workbook_cases.py::test_tc035_only_python_files_get_metric_rows PASSED [ 57%]
+tests/product/test_workbook_cases.py::test_tc036_loc_is_recorded_per_commit PASSED [ 57%]
+tests/product/test_workbook_cases.py::test_tc037_simple_function_is_cc_1_grade_a PASSED [ 57%]
+tests/product/test_workbook_cases.py::test_tc038_grade_boundary_between_a_and_b PASSED [ 58%]
+tests/product/test_workbook_cases.py::test_tc039_very_complex_function_is_grade_f PASSED [ 58%]
+tests/product/test_workbook_cases.py::test_tc040_each_method_is_analysed_separately PASSED [ 58%]
+tests/product/test_workbook_cases.py::test_tc041_mi_is_an_integer_0_to_100_equal_to_rounded_radon_cli PASSED [ 59%]
+tests/product/test_workbook_cases.py::test_tc042_trivial_file_has_mi_100 PASSED [ 59%]
+tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_c.py-convention-3] PASSED [ 59%]
+tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_r.py-refactor-None] PASSED [ 60%]
+tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_w.py-warning-2] PASSED [ 60%]
+tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_e.py-error-2] PASSED [ 60%]
+tests/product/test_workbook_cases.py::test_tc043_to_tc046_stored_counts_equal_pylint_json PASSED [ 61%]
+tests/product/test_workbook_cases.py::test_tc047_smell_density_is_issues_over_sloc PASSED [ 61%]
+tests/product/test_workbook_cases.py::test_tc048_sloc_zero_file_has_density_zero PASSED [ 61%]
+tests/product/test_workbook_cases.py::test_tc049_to_tc051_failing_files_are_logged_and_skipped PASSED [ 62%]
+tests/product/test_workbook_cases.py::test_tc068_min_max_normalisation PASSED [ 62%]
+tests/product/test_workbook_cases.py::test_tc069_all_five_metrics_are_normalised_for_every_commit PASSED [ 62%]
+tests/product/test_workbook_cases.py::test_fx_m_has_mixed_spike_drop_and_stable_changes PASSED [ 63%]
+tests/product/test_workbook_cases.py::test_tc073_every_stored_debt_score_is_within_0_and_100 PASSED [ 63%]
+tests/product/test_workbook_cases.py::test_tc070_constant_metric_normalises_without_error PASSED [ 63%]
+tests/product/test_workbook_cases.py::test_tc071_weights PASSED          [ 64%]
+tests/product/test_workbook_cases.py::test_tc072_extremes PASSED         [ 64%]
+tests/product/test_workbook_cases.py::test_tc074_first_commit_delta_is_zero PASSED [ 64%]
+tests/product/test_workbook_cases.py::test_tc075_signed_deltas PASSED    [ 65%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-076-6.5-Debt Spike] PASSED [ 65%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-077--8.5-Refactoring Drop] PASSED [ 65%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-078-5.0-Stable] PASSED [ 66%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-078--5.0-Stable] PASSED [ 66%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-079-5.01-Debt Spike] PASSED [ 66%]
+tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-079--5.01-Refactoring Drop] PASSED [ 67%]
+tests/product/test_workbook_cases.py::test_tc081_fewer_than_ten_files PASSED [ 67%]
+tests/product/test_workbook_cases.py::test_tc080_tc082_complex_files_rank_first_with_their_dominant_metric PASSED [ 67%]
+tests/product/test_workbook_cases.py::test_tc083_steady_growth_needs_three_spikes PASSED [ 68%]
+tests/product/test_workbook_cases.py::test_tc084_two_drops_are_a_refactoring_event PASSED [ 68%]
+tests/product/test_workbook_cases.py::test_tc085_stable_phase_needs_five_stable_commits PASSED [ 68%]
+tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-100-100] PASSED [ 69%]
+tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-101-101] PASSED [ 69%]
+tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-102-102] PASSED [ 69%]
+tests/product/test_workbook_fixture_cases.py::test_generated_fixtures_are_identical_on_every_build PASSED [ 70%]
+tests/product/test_workbook_fixture_cases.py::test_tc025_exactly_100_commits_are_not_sampled PASSED [ 70%]
+tests/product/test_workbook_fixture_cases.py::test_tc026_101_commits_with_the_default_n PASSED [ 70%]
+tests/product/test_workbook_fixture_cases.py::test_tc027_head_is_added_when_n_misses_it PASSED [ 71%]
+tests/product/test_workbook_fixture_cases.py::test_tc028_n_1_analyses_every_commit PASSED [ 71%]
+tests/product/test_workbook_fixture_cases.py::test_tc122_fx_up_is_increasing_and_fx_down_is_decreasing PASSED [ 71%]
+tests/product/test_workbook_fixture_cases.py::test_tc033_tc067_cancel_at_30_percent PASSED [ 72%]
+tests/product/test_workbook_fixture_cases.py::test_fx_l_has_200_commits PASSED [ 72%]
+tests/product/test_workbook_fixture_cases.py::test_tc052_tc053_backend_returns_at_once_and_stays_responsive PASSED [ 72%]
+tests/product/test_workbook_fixture_cases.py::test_tc054_backend_progress_values_for_fx_100 PASSED [ 73%]
+tests/product/test_workbook_fixture_cases.py::test_tc126_fx_xl_with_n_3_finishes_within_900_seconds SKIPPED [ 73%]
+tests/api/test_api_error.py::test_three_parts_and_their_printed_lines PASSED [ 73%]
+tests/api/test_api_error.py::test_every_part_is_required[parts0] PASSED  [ 74%]
+tests/api/test_api_error.py::test_every_part_is_required[parts1] PASSED  [ 74%]
+tests/api/test_api_error.py::test_every_part_is_required[parts2] PASSED  [ 75%]
+tests/api/test_api_error.py::test_wrap_takes_the_three_parts_of_any_structured_error PASSED [ 75%]
+tests/api/test_api_error.py::test_wrap_refuses_raw_exceptions PASSED     [ 75%]
+tests/api/test_dashboard_build.py::test_the_build_has_an_index_and_every_asset_it_names PASSED [ 76%]
+tests/api/test_dashboard_build.py::test_the_app_serves_the_build_and_its_client_routes PASSED [ 76%]
+tests/api/test_re01_refusals.py::test_cl03_refuses_every_real_run_before_lock_clone_or_write PASSED [ 76%]
+tests/api/test_re01_refusals.py::test_a_bundle_schema_error_exits_1_through_the_agreed_path PASSED [ 77%]
+tests/api/test_re01_refusals.py::test_an_unpinned_environment_is_refused_first PASSED [ 77%]
+tests/api/test_re01_refusals.py::test_an_invalid_run_file_exits_1_before_anything PASSED [ 77%]
+tests/api/test_re01_refusals.py::test_synthetic_a_held_lock_exits_3_and_nothing_is_written PASSED [ 78%]
+tests/api/test_re01_refusals.py::test_synthetic_a_refused_second_run_leaves_the_first_runs_clones_alone PASSED [ 78%]
+tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[not sqlite-store-research store] PASSED [ 78%]
+tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[not sqlite-cache-lint cache] PASSED [ 79%]
+tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[other tables-store-research store] PASSED [ 79%]
+tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[other tables-cache-lint cache] PASSED [ 79%]
+tests/api/test_re01_refusals.py::test_synthetic_an_unusable_lock_folder_exits_3 SKIPPED [ 80%]
+tests/api/test_re01_refusals.py::test_status_without_a_store_creates_nothing PASSED [ 80%]
+tests/api/test_re01_refusals.py::test_status_checks_the_run_file PASSED  [ 80%]
+tests/api/test_re01_refusals.py::test_status_refuses_a_file_that_is_not_a_research_store PASSED [ 81%]
+tests/api/test_re01_refusals.py::test_the_pat_comes_from_the_environment_and_is_never_printed PASSED [ 81%]
+tests/api/test_re01_refusals.py::test_ask_token_prompts_without_echo PASSED [ 81%]
+tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error0-3] PASSED [ 82%]
+tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error1-1] PASSED [ 82%]
+tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error2-4] PASSED [ 82%]
+tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error3-1] PASSED [ 83%]
+tests/api/test_re01_refusals.py::test_an_invalid_run_file_from_run_exits_1 PASSED [ 83%]
+tests/api/test_re01_refusals.py::test_synthetic_an_unusable_key_file_is_reported_with_an_undecided_code PASSED [ 83%]
+tests/api/test_re01_refusals.py::test_synthetic_a_store_that_cannot_be_written_stops_the_run PASSED [ 84%]
+tests/api/test_re01_refusals.py::test_status_of_a_store_without_runs PASSED [ 84%]
+tests/api/test_re01_refusals.py::test_the_run_context_never_shows_its_key_or_token PASSED [ 84%]
+tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[failed accessibility check-CL-19-Exit code unresolved for this failed accessibility check at run time (CL-19 open): no source defines its exit code.] PASSED [ 85%]
+tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[history read failure-None-Exit code unresolved for this history read failure: no source defines its exit code.] PASSED [ 85%]
+tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[None-None-Exit code unresolved for this failure: no source defines its exit code.] PASSED [ 85%]
+tests/api/test_re01_refusals.py::test_the_open_items_the_command_line_names_are_the_engines PASSED [ 86%]
+tests/api/test_re01_refusals.py::test_clone_and_network_stops_end_with_exit_4[ErrorCode.CLONE_FAILED-clone failure] PASSED [ 86%]
+tests/api/test_re01_refusals.py::test_clone_and_network_stops_end_with_exit_4[ErrorCode.NETWORK-network failure] PASSED [ 86%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.NOT_FOUND-failed accessibility check-CL-19] PASSED [ 87%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.NOT_ACCESSIBLE-failed accessibility check-CL-19] PASSED [ 87%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.PRIVATE_REPOSITORY-failed accessibility check-CL-19] PASSED [ 87%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.EMPTY_REPOSITORY-failed accessibility check-CL-19] PASSED [ 88%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.AUTH_FAILED-failed accessibility check-CL-19] PASSED [ 88%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.RATE_LIMITED-failed accessibility check-CL-19] PASSED [ 88%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.GITHUB_ERROR-failed accessibility check-CL-19] PASSED [ 89%]
+tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.HISTORY_FAILED-history read failure-None] PASSED [ 89%]
+tests/api/test_re01_validate.py::test_step3_rejects_before_any_clone_with_three_part_errors[without W-kind: rg1\nstore: research.db\nkey_file: ~/.tdea/research.key\nseeds: {sampling: 20261005}\ntau: 0.7\ncutoff: null\nrepositories:\n  - url: https://github.com/owner/name\n    head: null\n    windows:\n      - {start: 2025-01-01, end: 2025-07-01}\n      - {start: 2025-07-01, end: 2026-01-01}\n-W is missing: the key 'w_months' is required.] PASSED [ 89%]
+tests/api/test_re01_validate.py::test_step3_rejects_before_any_clone_with_three_part_errors[overlapping windows-kind: rg1\nstore: research.db\nkey_file: ~/.tdea/research.key\nseeds: {sampling: 20261005}\nw_months: 6\ntau: 0.7\ncutoff: null\nrepositories:\n  - url: https://github.com/owner/name\n    head: null\n    windows:\n      - {start: 2025-01-01, end: 2025-07-15}\n      - {start: 2025-07-01, end: 2026-01-01}\n-Repository 1: windows 1 and 2 overlap.] PASSED [ 90%]
+tests/api/test_re01_validate.py::test_step3_rejects_a_token_without_printing_or_storing_it PASSED [ 90%]
+tests/api/test_re01_validate.py::test_a_valid_run_file_exits_0_and_touches_nothing PASSED [ 90%]
+tests/api/test_re01_validate.py::test_several_problems_are_printed_as_separate_three_part_blocks PASSED [ 91%]
+tests/api/test_re01_validate.py::test_a_missing_run_file_is_invalid_input PASSED [ 91%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv0] PASSED [ 91%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv1] PASSED [ 92%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv2] PASSED [ 92%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv3] PASSED [ 92%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv4] PASSED [ 93%]
+tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv5] PASSED [ 93%]
+tests/api/test_re01_validate.py::test_help_lists_validate_run_status_and_export PASSED [ 93%]
+tests/api/test_web_api.py::test_cached_submission_returns_200_with_the_overview PASSED [ 94%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body0-400] PASSED [ 94%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body1-400] PASSED [ 94%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body2-400] PASSED [ 95%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body3-400] PASSED [ 95%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body4-400] PASSED [ 95%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body5-400] PASSED [ 96%]
+tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body6-400] PASSED [ 96%]
+tests/api/test_web_api.py::test_non_json_bodies_and_unknown_routes PASSED [ 96%]
+tests/api/test_web_api.py::test_an_inaccessible_repository_gets_422 PASSED [ 97%]
+tests/api/test_web_api.py::test_the_series_has_what_every_chart_needs PASSED [ 97%]
+tests/api/test_web_api.py::test_commit_drill_down PASSED                 [ 97%]
+tests/api/test_web_api.py::test_high_risk_patterns_and_parameterised_metrics PASSED [ 98%]
+tests/api/test_web_api.py::test_csv_export_columns_and_timeliness PASSED [ 98%]
+tests/api/test_web_api.py::test_pdf_report_within_10_seconds PASSED      [ 98%]
+tests/api/test_web_api.py::test_comparison_overlay_summary_and_csv PASSED [ 99%]
+tests/api/test_web_api.py::test_dashboard_is_served_for_client_routes PASSED [ 99%]
+tests/api/test_web_api.py::test_endpoints_answer_within_2_seconds PASSED [100%]
+
+=================================== PASSES ====================================
+______________ test_failures_are_isolated_and_the_rest_analysed _______________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=latin1.py commit=dddddddddddddddddddddddddddddddddddddddd exception=UnicodeDecodeError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=broken.py commit=dddddddddddddddddddddddddddddddddddddddd exception=SyntaxError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=empty.py commit=dddddddddddddddddddddddddddddddddddddddd exception=ValueError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=notes.txt commit=dddddddddddddddddddddddddddddddddddddddd exception=ValueError
+_________ test_each_failure_is_logged_with_path_commit_and_type_only __________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=latin1.py commit=dddddddddddddddddddddddddddddddddddddddd exception=UnicodeDecodeError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=broken.py commit=dddddddddddddddddddddddddddddddddddddddd exception=SyntaxError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=empty.py commit=dddddddddddddddddddddddddddddddddddddddd exception=ValueError
+WARNING  tdea.analyzer.analysis_engine:analysis_engine.py:57 File-level analysis failure: path=notes.txt commit=dddddddddddddddddddddddddddddddddddddddd exception=ValueError
+_________________ test_failing_files_are_isolated_and_counted _________________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+____________ test_an_interrupted_analysis_leaves_no_commit_records ____________
+------------------------------ Captured log call ------------------------------
+ERROR    tdea.aggregator.analysis_service:analysis_service.py:281 Analysis failed: repository_id=1 exception=OSError
+______________ test_two_repositories_in_sequence_for_comparison _______________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+_______ test_the_second_repository_of_a_pair_is_pending_until_its_turn ________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+__________ test_tc020_tc022_stored_hashes_and_authors_equal_git_log ___________
+----------------------------- Captured log setup ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+________________ test_tc127_five_corrupt_files_among_45_valid _________________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=pkg/corrupt_0.py commit=647d329bc64e044d5f30ebbd4791615349cc849c exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=pkg/corrupt_1.py commit=647d329bc64e044d5f30ebbd4791615349cc849c exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=pkg/corrupt_2.py commit=647d329bc64e044d5f30ebbd4791615349cc849c exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=pkg/corrupt_3.py commit=647d329bc64e044d5f30ebbd4791615349cc849c exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=pkg/corrupt_4.py commit=647d329bc64e044d5f30ebbd4791615349cc849c exception=SyntaxError
+________________ test_tc015_tc141_token_is_not_stored_anywhere ________________
+------------------------------ Captured log call ------------------------------
+DEBUG    git.util:util.py:589 sys.platform='win32', git_executable='git'
+DEBUG    git.util:util.py:589 sys.platform='win32', git_executable='git'
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'clone', '-v', '--', 'C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-7/test_tc015_tc141_token_is_not_0/fx-s', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-7\\test_tc015_tc141_token_is_not_0\\ws\\tdea-clone-sqnhz9_1'], cwd=C:\Users\Lenovo\Desktop\TDEA, stdin=None, shell=False, universal_newlines=True)
+DEBUG    git.repo.base:base.py:1592 Cmd(['git', 'clone', '-v', '--', 'C:/Users/Lenovo/AppData/Local/Temp/pytest-of-Lenovo/pytest-7/test_tc015_tc141_token_is_not_0/fx-s', 'C:\\Users\\Lenovo\\AppData\\Local\\Temp\\pytest-of-Lenovo\\pytest-7\\test_tc015_tc141_token_is_not_0\\ws\\tdea-clone-sqnhz9_1'])'s unused stdout: 
+DEBUG    git.util:util.py:589 sys.platform='win32', git_executable='git'
+DEBUG    git.util:util.py:589 sys.platform='win32', git_executable='git'
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'rev-list', 'HEAD', '--'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'cat-file', '--batch'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=<valid stream>, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', 'ae712dcaabaab1c9f1edb341baa9007b522845ad'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '7de5b77a57079ffd36f5a346d700ee2317697bf1'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '8aa44a0e8c85230169218823d853d8aa3658eccf'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '9fba16aa6d3ca70c2b2a187d2b699297897006dd'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', 'a51729aaf491621a1f26c7dafab621ac507ecdf5'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', 'cbe3d18e7940515beb116bfa604fd7fb8b12e012'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '2295ce293355e9f0e632dca20d969a068a37d039'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '08bfa65b2c0cee60c36c68202c74cd30629be90f'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '48e56e836aef17b77fc5a8dc170937d5f1dac817'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '4feeb097721a87ad3016ff207e5e8281cae5af43'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', '6a69584e194897bb1a72375ae851741d07c96cbf'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'diff-tree', '--no-commit-id', '-r', '--root', '--no-renames', '--name-status', '-z', 'd6141bcbd9cb6044cf29ef22429166243a77882b'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', 'd6141bcbd9cb6044cf29ef22429166243a77882b'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '6a69584e194897bb1a72375ae851741d07c96cbf'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '4feeb097721a87ad3016ff207e5e8281cae5af43'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '48e56e836aef17b77fc5a8dc170937d5f1dac817'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '08bfa65b2c0cee60c36c68202c74cd30629be90f'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '2295ce293355e9f0e632dca20d969a068a37d039'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', 'cbe3d18e7940515beb116bfa604fd7fb8b12e012'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', 'a51729aaf491621a1f26c7dafab621ac507ecdf5'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '9fba16aa6d3ca70c2b2a187d2b699297897006dd'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '8aa44a0e8c85230169218823d853d8aa3658eccf'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', '7de5b77a57079ffd36f5a346d700ee2317697bf1'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'checkout', '--force', '--detach', 'ae712dcaabaab1c9f1edb341baa9007b522845ad'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+DEBUG    git.cmd:cmd.py:1499 Popen(['git', 'ls-tree', '-r', '-z', '--full-tree', 'HEAD'], cwd=C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_tc015_tc141_token_is_not_0\ws\tdea-clone-sqnhz9_1, stdin=None, shell=False, universal_newlines=False)
+__________ test_tc049_to_tc051_failing_files_are_logged_and_skipped ___________
+------------------------------ Captured log call ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+___ test_synthetic_a_refused_second_run_leaves_the_first_runs_clones_alone ____
+---------------------------- Captured stderr call -----------------------------
+Error: Another analysis is running
+Cause: TDEA runs one analysis at a time, and another process holds the analysis lock (C:\Users\Lenovo\AppData\Local\Temp\pytest-of-Lenovo\pytest-7\test_synthetic_a_refused_secon0\lock\analysis.lock).
+Action: Wait for the other analysis to finish, then start this one again.
+_______________ test_help_lists_validate_run_status_and_export ________________
+---------------------------- Captured stdout call -----------------------------
+usage: tdea research [-h] RESEARCH_COMMAND ...
+
+Headless research engine for RG1 and RG10. Available commands: validate, run,
+status and export.
+
+positional arguments:
+  RESEARCH_COMMAND
+    validate        check a run file without side effects
+    run             start a run, or resume the incomplete run with the same
+                    identifier
+    status          list the runs in the run file's research store and their
+                    units
+    export          export the records of complete runs (FR-62)
+
+options:
+  -h, --help        show this help message and exit
+usage: tdea [-h] COMMAND ...
+
+Technical Debt Evolution Evaluator.
+
+positional arguments:
+  COMMAND
+    research  headless research engine for RG1 and RG10
+    serve     start the web dashboard and REST API on this computer
+
+options:
+  -h, --help  show this help message and exit
+____________ test_cached_submission_returns_200_with_the_overview _____________
+----------------------------- Captured log setup ------------------------------
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/binary.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/empty.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=EmptyFile
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/latin1.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=UnicodeDecodeError
+WARNING  tdea.analyzer.product_analyzer:analysis_engine.py:57 File-level analysis failure: path=fxerr/syntax_error.py commit=a1dbbca1cc3f4dc1f8e2b30adc4e345109d7ce53 exception=SyntaxError
+=========================== short test summary info ===========================
+PASSED tests/product/test_analysis_engine.py::test_failures_are_isolated_and_the_rest_analysed
+PASSED tests/product/test_analysis_engine.py::test_each_failure_is_logged_with_path_commit_and_type_only
+PASSED tests/product/test_analysis_engine.py::test_interrupts_are_not_swallowed
+PASSED tests/product/test_analysis_service.py::test_fx_s_is_analysed_stored_and_audited
+PASSED tests/product/test_analysis_service.py::test_a_second_submission_is_served_from_the_cache
+PASSED tests/product/test_analysis_service.py::test_results_survive_a_restart
+PASSED tests/product/test_analysis_service.py::test_three_runs_give_identical_csv_values
+PASSED tests/product/test_analysis_service.py::test_failing_files_are_isolated_and_counted
+PASSED tests/product/test_analysis_service.py::test_a_repository_without_python_is_an_error
+PASSED tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[http://gitlab.com/a/b-invalid_url]
+PASSED tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[-invalid_url]
+PASSED tests/product/test_analysis_service.py::test_invalid_urls_are_refused_before_anything_runs[None-invalid_url]
+PASSED tests/product/test_analysis_service.py::test_an_inaccessible_repository_is_refused
+PASSED tests/product/test_analysis_service.py::test_a_second_analysis_is_rejected_while_one_runs
+PASSED tests/product/test_analysis_service.py::test_an_interrupted_analysis_leaves_no_commit_records
+PASSED tests/product/test_analysis_service.py::test_a_run_left_running_is_marked_interrupted_on_restart
+PASSED tests/product/test_analysis_service.py::test_two_repositories_in_sequence_for_comparison
+PASSED tests/product/test_analysis_service.py::test_the_second_repository_of_a_pair_is_pending_until_its_turn
+PASSED tests/product/test_analysis_service.py::test_a_cancelled_analysis_stops_and_stores_nothing
+PASSED tests/product/test_commit_info.py::test_hash_and_author_match_git_log
+PASSED tests/product/test_commit_info.py::test_message_keeps_its_first_72_characters
+PASSED tests/product/test_commit_info.py::test_author_time_is_iso_8601_utc
+PASSED tests/product/test_commit_info.py::test_added_modified_and_deleted_files
+PASSED tests/product/test_commit_info.py::test_root_commit_lists_every_file_as_added
+PASSED tests/product/test_commit_info.py::test_rename_is_a_deletion_and_an_addition
+PASSED tests/product/test_commit_info.py::test_merge_commit_has_no_changed_files
+PASSED tests/product/test_commit_info.py::test_to_utc_keeps_the_instant
+PASSED tests/product/test_fx_product.py::test_fx_s_has_12_commits_and_3_branches
+PASSED tests/product/test_fx_product.py::test_fx_s_carries_the_commit_history_cases
+PASSED tests/product/test_fx_product.py::test_fx_s_is_identical_on_every_build
+PASSED tests/product/test_fx_product.py::test_fx_err_holds_the_four_failing_files
+PASSED tests/product/test_github_client.py::test_public_non_empty_repository_passes
+PASSED tests/product/test_github_client.py::test_request_goes_to_the_frozen_endpoint_over_https
+PASSED tests/product/test_github_client.py::test_no_token_means_no_authorization_header
+PASSED tests/product/test_github_client.py::test_token_is_sent_once_and_not_kept
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome0-ErrorCode.NOT_FOUND-Repository not found]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome1-ErrorCode.NOT_ACCESSIBLE-Repository not accessible]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome2-ErrorCode.RATE_LIMITED-GitHub rate limit reached]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome3-ErrorCode.RATE_LIMITED-GitHub rate limit reached]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome4-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome5-ErrorCode.PRIVATE_REPOSITORY-Repository not accessible]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome6-ErrorCode.EMPTY_REPOSITORY-Empty repository]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome7-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome8-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[not json-ErrorCode.GITHUB_ERROR-Unexpected answer from GitHub]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome10-ErrorCode.NETWORK-GitHub unreachable]
+PASSED tests/product/test_github_client.py::test_failures_are_structured[outcome11-ErrorCode.NETWORK-GitHub unreachable]
+PASSED tests/product/test_github_client.py::test_not_found_names_both_likely_causes
+PASSED tests/product/test_github_client.py::test_rejected_token_is_never_echoed
+PASSED tests/product/test_github_client.py::test_real_urlopen_is_stopped_by_the_network_guard
+PASSED tests/product/test_live_trace_parser.py::test_connections_are_read_from_strace_lines
+PASSED tests/product/test_local_repository.py::test_clone_is_complete_with_all_branches
+PASSED tests/product/test_local_repository.py::test_history_matches_git_log
+PASSED tests/product/test_local_repository.py::test_cleanup_after_success
+PASSED tests/product/test_local_repository.py::test_cleanup_after_forced_mid_clone_failure
+PASSED tests/product/test_local_repository.py::test_cleanup_after_real_git_failure
+PASSED tests/product/test_local_repository.py::test_cleanup_after_exception_inside_the_context
+PASSED tests/product/test_local_repository.py::test_cleanup_removes_read_only_files_and_is_repeatable
+PASSED tests/product/test_local_repository.py::test_github_clone_uses_https_and_no_token
+PASSED tests/product/test_local_repository.py::test_history_and_double_clone_need_the_right_state
+PASSED tests/product/test_local_repository_metadata.py::test_clone_records_source_and_clone_time_in_utc
+PASSED tests/product/test_local_repository_metadata.py::test_default_clock_is_the_current_utc_time
+PASSED tests/product/test_local_repository_metadata.py::test_naive_clock_is_refused_and_the_clone_removed
+PASSED tests/product/test_local_repository_metadata.py::test_repository_needs_a_clone
+PASSED tests/product/test_product_metrics.py::test_up_to_100_commits_are_all_analysed
+PASSED tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[101-2-expected0]
+PASSED tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[101-3-expected1]
+PASSED tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[150-1-expected2]
+PASSED tests/product/test_product_metrics.py::test_every_nth_commit_with_first_and_head[250-100-expected3]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[0]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[-1]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[1.5]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[2]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[True]
+PASSED tests/product/test_product_metrics.py::test_n_must_be_a_whole_number_of_at_least_1[None]
+PASSED tests/product/test_product_metrics.py::test_radon_raw_cc_and_mi_per_file
+PASSED tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[-EmptyFile]
+PASSED tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[def broken(:\n    return 1\n-SyntaxError]
+PASSED tests/product/test_product_metrics.py::test_files_that_cannot_be_measured_raise[NAME = "caf\xe9"\n-SyntaxError]
+PASSED tests/product/test_product_metrics.py::test_smell_density_and_file_cc
+PASSED tests/product/test_product_metrics.py::test_pylint_counts_by_category_in_isolation
+PASSED tests/product/test_radon_analyzer.py::test_sloc_is_radons_own_figure
+PASSED tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\n]
+PASSED tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\r\n]
+PASSED tests/product/test_radon_analyzer.py::test_every_line_ending_gives_the_same_sloc[\r]
+PASSED tests/product/test_radon_analyzer.py::test_pep263_and_bom_decoding
+PASSED tests/product/test_radon_analyzer.py::test_empty_and_docstring_only_files_have_zero_sloc
+PASSED tests/product/test_radon_analyzer.py::test_undecodable_source_raises
+PASSED tests/product/test_scoring.py::test_aggregate_means_over_functions_and_files
+PASSED tests/product/test_scoring.py::test_min_max_normalisation_and_constant_metric
+PASSED tests/product/test_scoring.py::test_debt_score_delta_and_class_by_hand
+PASSED tests/product/test_scoring.py::test_classification_thresholds[5.0-Stable]
+PASSED tests/product/test_scoring.py::test_classification_thresholds[5.000001-Debt Spike]
+PASSED tests/product/test_scoring.py::test_classification_thresholds[-5.0-Stable]
+PASSED tests/product/test_scoring.py::test_classification_thresholds[-5.01-Refactoring Drop]
+PASSED tests/product/test_scoring.py::test_classification_thresholds[0.0-Stable]
+PASSED tests/product/test_scoring.py::test_patterns_need_their_run_lengths
+PASSED tests/product/test_scoring.py::test_high_risk_ranking_dominant_metric_and_terciles
+PASSED tests/product/test_scoring.py::test_trend_and_summary
+PASSED tests/product/test_scoring.py::test_statistics_for_the_report
+PASSED tests/product/test_url_validator.py::test_pattern_is_the_srs_pattern
+PASSED tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/psf/requests]
+PASSED tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/psf/requests/]
+PASSED tests/product/test_url_validator.py::test_valid_urls_are_accepted[http://github.com/psf/requests]
+PASSED tests/product/test_url_validator.py::test_valid_urls_are_accepted[https://github.com/my.org-1/repo_name.v2]
+PASSED tests/product/test_url_validator.py::test_http_input_is_only_ever_used_over_https
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://gitlab.com/gitlab-org/gitlab-not a github.com address]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[github.com/psf/requests-does not start with https://github.com/]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf-<owner>/<repo>]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests/tree/main-<owner>/<repo>]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[-No repository URL]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests\n-<owner>/<repo>]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[https://github.com/psf/requests?tab=readme-<owner>/<repo>]
+PASSED tests/product/test_url_validator.py::test_invalid_urls_are_rejected_with_a_structured_error[ftp://github.com/psf/requests-does not start with https://github.com/]
+PASSED tests/product/test_url_validator.py::test_non_string_input_is_rejected
+PASSED tests/product/test_workbook_backend_cases.py::test_tc017_tc018_clone_has_every_commit_and_branch
+PASSED tests/product/test_workbook_backend_cases.py::test_tc020_tc022_stored_hashes_and_authors_equal_git_log
+PASSED tests/product/test_workbook_backend_cases.py::test_tc021_message_of_120_characters_is_stored_as_72
+PASSED tests/product/test_workbook_backend_cases.py::test_tc023_commit_time_is_stored_in_utc
+PASSED tests/product/test_workbook_backend_cases.py::test_tc024_changed_files_of_the_add_modify_delete_commit
+PASSED tests/product/test_workbook_backend_cases.py::test_tc032_temporary_clone_is_gone_after_the_analysis
+PASSED tests/product/test_workbook_backend_cases.py::test_tc019_connection_lost_during_the_clone
+PASSED tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[2]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[6]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc030_loc_equals_the_file_at_that_commit[12]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc031_deleted_file_has_rows_only_while_it_exists
+PASSED tests/product/test_workbook_backend_cases.py::test_tc055_four_tables_with_the_fr19_keys
+PASSED tests/product/test_workbook_backend_cases.py::test_tc056_no_orphaned_records
+PASSED tests/product/test_workbook_backend_cases.py::test_tc057_second_aggregate_row_for_a_commit_is_refused
+PASSED tests/product/test_workbook_backend_cases.py::test_tc058_tc109_results_and_exports_after_a_restart
+PASSED tests/product/test_workbook_backend_cases.py::test_tc064_resubmission_is_served_from_the_cache_within_3_seconds
+PASSED tests/product/test_workbook_backend_cases.py::test_tc065_a_new_url_runs_the_full_pipeline
+PASSED tests/product/test_workbook_backend_cases.py::test_tc066_audit_entry_of_fx_err
+PASSED tests/product/test_workbook_backend_cases.py::test_tc059_metrics_belong_to_the_repository_asked_for
+PASSED tests/product/test_workbook_backend_cases.py::test_tc060_metrics_of_one_commit
+PASSED tests/product/test_workbook_backend_cases.py::test_tc061_metrics_of_one_file_in_commit_order
+PASSED tests/product/test_workbook_backend_cases.py::test_tc062_one_metric_type_only
+PASSED tests/product/test_workbook_backend_cases.py::test_tc063_unknown_commit_is_a_structured_not_found
+PASSED tests/product/test_workbook_backend_cases.py::test_tc103_pdf_has_metadata_timeline_and_top_10
+PASSED tests/product/test_workbook_backend_cases.py::test_tc104_pdf_statistics_match_the_csv
+PASSED tests/product/test_workbook_backend_cases.py::test_tc105_pdf_patterns_and_methodology
+PASSED tests/product/test_workbook_backend_cases.py::test_tc107_fx_m_csv_has_50_rows_equal_to_the_database
+PASSED tests/product/test_workbook_backend_cases.py::test_tc108_author_with_a_comma_stays_in_one_cell
+PASSED tests/product/test_workbook_backend_cases.py::test_tc110_export_of_an_unknown_repository
+PASSED tests/product/test_workbook_backend_cases.py::test_tc114_each_repository_has_its_own_rows
+PASSED tests/product/test_workbook_backend_cases.py::test_tc120_unequal_lengths_give_15_rows_with_blanks
+PASSED tests/product/test_workbook_backend_cases.py::test_tc125_every_endpoint_p95_within_2_seconds
+PASSED tests/product/test_workbook_backend_cases.py::test_tc127_five_corrupt_files_among_45_valid
+PASSED tests/product/test_workbook_backend_cases.py::test_tc128_three_fx_m_runs_give_the_same_csv_md5
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[non-GitHub host]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[missing protocol]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[empty URL]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[owner-only URL]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[non-existent repository]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[private repository]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[empty repository]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[invalid PAT]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_tc133_invalid_input_gets_400_or_422_in_three_parts[N = 0]
+PASSED tests/product/test_workbook_backend_cases.py::test_tc129_repository_without_python_is_refused_only_after_the_clone
+PASSED tests/product/test_workbook_backend_cases.py::test_tc130_killed_during_analysis_leaves_a_consistent_database
+PASSED tests/product/test_workbook_backend_cases.py::test_tc015_tc141_token_is_not_stored_anywhere
+PASSED tests/product/test_workbook_cases.py::test_tc034_loc_metrics_match_the_case_and_radon_cli
+PASSED tests/product/test_workbook_cases.py::test_tc035_only_python_files_get_metric_rows
+PASSED tests/product/test_workbook_cases.py::test_tc036_loc_is_recorded_per_commit
+PASSED tests/product/test_workbook_cases.py::test_tc037_simple_function_is_cc_1_grade_a
+PASSED tests/product/test_workbook_cases.py::test_tc038_grade_boundary_between_a_and_b
+PASSED tests/product/test_workbook_cases.py::test_tc039_very_complex_function_is_grade_f
+PASSED tests/product/test_workbook_cases.py::test_tc040_each_method_is_analysed_separately
+PASSED tests/product/test_workbook_cases.py::test_tc041_mi_is_an_integer_0_to_100_equal_to_rounded_radon_cli
+PASSED tests/product/test_workbook_cases.py::test_tc042_trivial_file_has_mi_100
+PASSED tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_c.py-convention-3]
+PASSED tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_r.py-refactor-None]
+PASSED tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_w.py-warning-2]
+PASSED tests/product/test_workbook_cases.py::test_tc043_to_tc046_smell_counts_equal_pylint_json[smells_e.py-error-2]
+PASSED tests/product/test_workbook_cases.py::test_tc043_to_tc046_stored_counts_equal_pylint_json
+PASSED tests/product/test_workbook_cases.py::test_tc047_smell_density_is_issues_over_sloc
+PASSED tests/product/test_workbook_cases.py::test_tc048_sloc_zero_file_has_density_zero
+PASSED tests/product/test_workbook_cases.py::test_tc049_to_tc051_failing_files_are_logged_and_skipped
+PASSED tests/product/test_workbook_cases.py::test_tc068_min_max_normalisation
+PASSED tests/product/test_workbook_cases.py::test_tc069_all_five_metrics_are_normalised_for_every_commit
+PASSED tests/product/test_workbook_cases.py::test_fx_m_has_mixed_spike_drop_and_stable_changes
+PASSED tests/product/test_workbook_cases.py::test_tc073_every_stored_debt_score_is_within_0_and_100
+PASSED tests/product/test_workbook_cases.py::test_tc070_constant_metric_normalises_without_error
+PASSED tests/product/test_workbook_cases.py::test_tc071_weights
+PASSED tests/product/test_workbook_cases.py::test_tc072_extremes
+PASSED tests/product/test_workbook_cases.py::test_tc074_first_commit_delta_is_zero
+PASSED tests/product/test_workbook_cases.py::test_tc075_signed_deltas
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-076-6.5-Debt Spike]
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-077--8.5-Refactoring Drop]
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-078-5.0-Stable]
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-078--5.0-Stable]
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-079-5.01-Debt Spike]
+PASSED tests/product/test_workbook_cases.py::test_tc076_to_tc079_classification[TC-079--5.01-Refactoring Drop]
+PASSED tests/product/test_workbook_cases.py::test_tc081_fewer_than_ten_files
+PASSED tests/product/test_workbook_cases.py::test_tc080_tc082_complex_files_rank_first_with_their_dominant_metric
+PASSED tests/product/test_workbook_cases.py::test_tc083_steady_growth_needs_three_spikes
+PASSED tests/product/test_workbook_cases.py::test_tc084_two_drops_are_a_refactoring_event
+PASSED tests/product/test_workbook_cases.py::test_tc085_stable_phase_needs_five_stable_commits
+PASSED tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-100-100]
+PASSED tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-101-101]
+PASSED tests/product/test_workbook_fixture_cases.py::test_fx_100_101_102_have_exactly_their_commit_counts[fx-102-102]
+PASSED tests/product/test_workbook_fixture_cases.py::test_generated_fixtures_are_identical_on_every_build
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc025_exactly_100_commits_are_not_sampled
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc026_101_commits_with_the_default_n
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc027_head_is_added_when_n_misses_it
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc028_n_1_analyses_every_commit
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc122_fx_up_is_increasing_and_fx_down_is_decreasing
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc033_tc067_cancel_at_30_percent
+PASSED tests/product/test_workbook_fixture_cases.py::test_fx_l_has_200_commits
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc052_tc053_backend_returns_at_once_and_stays_responsive
+PASSED tests/product/test_workbook_fixture_cases.py::test_tc054_backend_progress_values_for_fx_100
+PASSED tests/api/test_api_error.py::test_three_parts_and_their_printed_lines
+PASSED tests/api/test_api_error.py::test_every_part_is_required[parts0]
+PASSED tests/api/test_api_error.py::test_every_part_is_required[parts1]
+PASSED tests/api/test_api_error.py::test_every_part_is_required[parts2]
+PASSED tests/api/test_api_error.py::test_wrap_takes_the_three_parts_of_any_structured_error
+PASSED tests/api/test_api_error.py::test_wrap_refuses_raw_exceptions
+PASSED tests/api/test_dashboard_build.py::test_the_build_has_an_index_and_every_asset_it_names
+PASSED tests/api/test_dashboard_build.py::test_the_app_serves_the_build_and_its_client_routes
+PASSED tests/api/test_re01_refusals.py::test_cl03_refuses_every_real_run_before_lock_clone_or_write
+PASSED tests/api/test_re01_refusals.py::test_a_bundle_schema_error_exits_1_through_the_agreed_path
+PASSED tests/api/test_re01_refusals.py::test_an_unpinned_environment_is_refused_first
+PASSED tests/api/test_re01_refusals.py::test_an_invalid_run_file_exits_1_before_anything
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_held_lock_exits_3_and_nothing_is_written
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_refused_second_run_leaves_the_first_runs_clones_alone
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[not sqlite-store-research store]
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[not sqlite-cache-lint cache]
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[other tables-store-research store]
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_store_or_cache_of_another_kind_is_refused_in_three_parts[other tables-cache-lint cache]
+PASSED tests/api/test_re01_refusals.py::test_status_without_a_store_creates_nothing
+PASSED tests/api/test_re01_refusals.py::test_status_checks_the_run_file
+PASSED tests/api/test_re01_refusals.py::test_status_refuses_a_file_that_is_not_a_research_store
+PASSED tests/api/test_re01_refusals.py::test_the_pat_comes_from_the_environment_and_is_never_printed
+PASSED tests/api/test_re01_refusals.py::test_ask_token_prompts_without_echo
+PASSED tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error0-3]
+PASSED tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error1-1]
+PASSED tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error2-4]
+PASSED tests/api/test_re01_refusals.py::test_exit_codes_follow_the_error[error3-1]
+PASSED tests/api/test_re01_refusals.py::test_an_invalid_run_file_from_run_exits_1
+PASSED tests/api/test_re01_refusals.py::test_synthetic_an_unusable_key_file_is_reported_with_an_undecided_code
+PASSED tests/api/test_re01_refusals.py::test_synthetic_a_store_that_cannot_be_written_stops_the_run
+PASSED tests/api/test_re01_refusals.py::test_status_of_a_store_without_runs
+PASSED tests/api/test_re01_refusals.py::test_the_run_context_never_shows_its_key_or_token
+PASSED tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[failed accessibility check-CL-19-Exit code unresolved for this failed accessibility check at run time (CL-19 open): no source defines its exit code.]
+PASSED tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[history read failure-None-Exit code unresolved for this history read failure: no source defines its exit code.]
+PASSED tests/api/test_re01_refusals.py::test_unresolved_notes_name_the_category_and_the_open_item[None-None-Exit code unresolved for this failure: no source defines its exit code.]
+PASSED tests/api/test_re01_refusals.py::test_the_open_items_the_command_line_names_are_the_engines
+PASSED tests/api/test_re01_refusals.py::test_clone_and_network_stops_end_with_exit_4[ErrorCode.CLONE_FAILED-clone failure]
+PASSED tests/api/test_re01_refusals.py::test_clone_and_network_stops_end_with_exit_4[ErrorCode.NETWORK-network failure]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.NOT_FOUND-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.NOT_ACCESSIBLE-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.PRIVATE_REPOSITORY-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.EMPTY_REPOSITORY-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.AUTH_FAILED-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.RATE_LIMITED-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.GITHUB_ERROR-failed accessibility check-CL-19]
+PASSED tests/api/test_re01_refusals.py::test_each_stop_is_categorised_without_an_exit_code[ErrorCode.HISTORY_FAILED-history read failure-None]
+PASSED tests/api/test_re01_validate.py::test_step3_rejects_before_any_clone_with_three_part_errors[without W-kind: rg1\nstore: research.db\nkey_file: ~/.tdea/research.key\nseeds: {sampling: 20261005}\ntau: 0.7\ncutoff: null\nrepositories:\n  - url: https://github.com/owner/name\n    head: null\n    windows:\n      - {start: 2025-01-01, end: 2025-07-01}\n      - {start: 2025-07-01, end: 2026-01-01}\n-W is missing: the key 'w_months' is required.]
+PASSED tests/api/test_re01_validate.py::test_step3_rejects_before_any_clone_with_three_part_errors[overlapping windows-kind: rg1\nstore: research.db\nkey_file: ~/.tdea/research.key\nseeds: {sampling: 20261005}\nw_months: 6\ntau: 0.7\ncutoff: null\nrepositories:\n  - url: https://github.com/owner/name\n    head: null\n    windows:\n      - {start: 2025-01-01, end: 2025-07-15}\n      - {start: 2025-07-01, end: 2026-01-01}\n-Repository 1: windows 1 and 2 overlap.]
+PASSED tests/api/test_re01_validate.py::test_step3_rejects_a_token_without_printing_or_storing_it
+PASSED tests/api/test_re01_validate.py::test_a_valid_run_file_exits_0_and_touches_nothing
+PASSED tests/api/test_re01_validate.py::test_several_problems_are_printed_as_separate_three_part_blocks
+PASSED tests/api/test_re01_validate.py::test_a_missing_run_file_is_invalid_input
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv0]
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv1]
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv2]
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv3]
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv4]
+PASSED tests/api/test_re01_validate.py::test_usage_errors_exit_1_and_export_does_not_exist[argv5]
+PASSED tests/api/test_re01_validate.py::test_help_lists_validate_run_status_and_export
+PASSED tests/api/test_web_api.py::test_cached_submission_returns_200_with_the_overview
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body0-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body1-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body2-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body3-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body4-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body5-400]
+PASSED tests/api/test_web_api.py::test_invalid_input_gets_a_structured_400[body6-400]
+PASSED tests/api/test_web_api.py::test_non_json_bodies_and_unknown_routes
+PASSED tests/api/test_web_api.py::test_an_inaccessible_repository_gets_422
+PASSED tests/api/test_web_api.py::test_the_series_has_what_every_chart_needs
+PASSED tests/api/test_web_api.py::test_commit_drill_down
+PASSED tests/api/test_web_api.py::test_high_risk_patterns_and_parameterised_metrics
+PASSED tests/api/test_web_api.py::test_csv_export_columns_and_timeliness
+PASSED tests/api/test_web_api.py::test_pdf_report_within_10_seconds
+PASSED tests/api/test_web_api.py::test_comparison_overlay_summary_and_csv
+PASSED tests/api/test_web_api.py::test_dashboard_is_served_for_client_routes
+PASSED tests/api/test_web_api.py::test_endpoints_answer_within_2_seconds
+SKIPPED [1] tests\product\test_github_live.py:57: live GitHub API test: set TDEA_LIVE_GITHUB=1 to run it
+SKIPPED [1] tests\product\test_github_live.py:65: live GitHub API test: set TDEA_LIVE_GITHUB=1 to run it
+SKIPPED [1] tests\product\test_github_live.py:72: live GitHub API test: set TDEA_LIVE_GITHUB=1 to run it
+SKIPPED [1] tests\product\test_github_live.py:79: live GitHub API test: set TDEA_LIVE_GITHUB=1 to run it
+SKIPPED [1] tests\product\test_github_live.py:105: live GitHub API test: set TDEA_LIVE_GITHUB=1 to run it
+SKIPPED [1] tests\product\test_workbook_fixture_cases.py:235: TC-126 runs a 500-commit analysis: set TDEA_SLOW_TESTS=1
+SKIPPED [1] tests\api\test_re01_refusals.py:208: owner-only permissions are a POSIX check
+XFAIL tests/product/test_workbook_backend_cases.py::test_tc104_standard_deviation_as_pandas_describe - open decision TC-104: the PDF reports the population standard deviation; pandas describe() gives the sample one
+=========== 288 passed, 7 skipped, 1 xfailed in 2080.81s (0:34:40) ============

@@ -1,0 +1,5 @@
+to run the app:
+tdea serve --store .\tdea-local-check.db
+
+to check if the database exists:
+Get-Item .\tdea-local-check.db
