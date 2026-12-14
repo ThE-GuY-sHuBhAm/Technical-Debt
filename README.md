@@ -1,163 +1,358 @@
-# TDEA: Technical Debt Evolution Evaluator
+# TDEA — Technical Debt Evolution Evaluator
 
-TDEA measures how technical debt changes over the commit history of a public GitHub
-Python repository. It has two parts in one installation:
+TDEA analyzes how selected software-maintainability signals change across the Git history of a public GitHub repository. It focuses on Python source files and presents the results in a browser dashboard.
 
-* a **web product** (FR-01 to FR-47): submit a repository URL, and TDEA clones it,
-  measures every Python file at each analysed commit with radon and Pylint, scores a
-  Debt Score per commit and shows the results in a browser dashboard, with CSV and PDF
-  exports and a two-repository comparison;
-* a **headless research engine** (FR-48 to FR-62) for the RG1 and RG10 studies,
-  operated with `tdea research`.
+A single code-quality report describes a repository at one point in time. TDEA adds a historical view: it measures selected signals at analyzed commits, calculates a repository-level Debt Score for each commit, and makes changes easier to explore.
 
-TDEA reads repository code only as text (radon) or through an isolated Pylint process.
-It never imports or runs the code it analyses, and the research engine never executes
-model-generated code (NFR-26).
+TDEA contains two related but separate areas:
+
+- The **web product** accepts public GitHub repository URLs, analyzes Python files, stores results, and serves an interactive dashboard and REST API.
+- The **headless research tools** implement RG1 and RG10 workflows. They are separate from the web product’s repository analysis and use separate SQLite research stores.
+
+## Features
+
+### Repository analysis
+
+- Accepts public, non-empty GitHub repositories.
+- Clones repository history with Git and analyzes commits from oldest to newest.
+- Analyzes every commit when a repository has 100 commits or fewer. Above 100 commits, it selects every Nth commit, always including the first and latest commits. The default sampling interval is N = 2.
+- Measures Python files with Radon and Pylint. Other file types are not analyzed.
+- Isolates file-level analysis failures so one unreadable or invalid Python file does not stop the remaining files from being processed.
+- Caches completed repository results in the product data store. The dashboard also offers a refresh option to analyze a repository again.
+
+### Metrics and interpretation
+
+For each analyzed Python file, TDEA records:
+
+- Lines of code, source lines of code, comments, and blank lines.
+- Cyclomatic complexity and Radon rank for functions and methods.
+- Maintainability Index.
+- Pylint message counts for convention, refactor, warning, and error categories.
+- Smell density, calculated as counted Pylint messages per source line of code.
+
+TDEA aggregates these values by commit and calculates a 0–100 Debt Score using normalized mean cyclomatic complexity, mean smell density, inverse Maintainability Index, and source-line growth:
+
+~~~text
+Debt Score = 100 × (
+    0.30 × normalized mean cyclomatic complexity
+  + 0.30 × normalized mean smell density
+  + 0.25 × (1 − normalized mean Maintainability Index)
+  + 0.15 × normalized source-line growth
+)
+~~~
+
+The inputs are normalized across the analyzed commits of each repository. The score is a heuristic for exploring changes within a repository; it is not an absolute measurement of debt, and scores from different repositories are not directly comparable. A change greater than +5 points is classified as a **Debt Spike**; a change below −5 points is a **Refactoring Drop**; other changes are **Stable**.
+
+### Dashboard
+
+The React dashboard provides:
+
+- Repository overview and analysis progress, including cancellation.
+- Trends for source lines, cyclomatic complexity, Pylint messages, Maintainability Index, and Debt Score.
+- Commit history with per-commit, per-file details.
+- A sortable top-ten high-risk file list and detected debt patterns.
+- A two-repository comparison view.
+- CSV metrics exports, comparison CSV exports, and PDF reports.
+
+The comparison view is named **Research Comparison** in the dashboard navigation. It compares two web-product analyses; it is separate from the RG1/RG10 research engine.
+
+## Screenshots
+
+These are genuine captures of the TDEA dashboard. They show a sample public repository; results depend on the repository analyzed.
+
+<details>
+<summary>View dashboard screenshots</summary>
+
+### New analysis
+
+![New analysis form and analysis history](docs/screenshots/new-analysis.png)
+
+### Analysis in progress
+
+![Analysis progress and cancellation control](docs/screenshots/analysis-progress.png)
+
+### Repository overview
+
+![Repository overview with Debt Score timeline and detected patterns](docs/screenshots/repository-overview.png)
+
+### Metric trends
+
+![Trend charts for source lines, complexity, smells, maintainability, and Debt Score](docs/screenshots/metric-trends.png)
+
+### High-risk files
+
+![Sortable high-risk file ranking](docs/screenshots/high-risk-files.png)
+
+### Commit history
+
+![Analyzed commit history with Debt Score changes](docs/screenshots/commit-history.png)
+
+### Exports
+
+![CSV and PDF export options](docs/screenshots/exports.png)
+
+### Repository comparison
+
+![Two-repository comparison view](docs/screenshots/research-comparison.png)
+
+</details>
+
+## Technology stack
+
+| Area | Technologies | Purpose |
+| --- | --- | --- |
+| Backend and API | Python 3.10–3.12, Flask | Analysis orchestration, REST API, and serving the dashboard bundle |
+| Data access | SQLAlchemy 2.x, SQLite, PostgreSQL, Psycopg 3 | Local product storage, hosted product storage, and separate research stores |
+| Git access | GitPython and the Git command-line client | Clone public repositories and inspect commit history |
+| Static analysis | Radon, Pylint, Astroid | Source metrics, cyclomatic complexity, maintainability, and lint-message counts |
+| Reports and research configuration | ReportLab, PyYAML | PDF reports and YAML research run files |
+| Frontend | React 18, JavaScript, JSX, CSS | Single-page dashboard |
+| Charts | Chart.js 4, react-chartjs-2, annotation and zoom plugins | Interactive metric and comparison charts |
+| Frontend build | Vite 5 and the Vite React plugin | Dashboard development server and production build |
+| Tests | pytest, pytest-cov, Selenium | Python tests, coverage, and optional browser tests |
+| Deployment | Docker, Gunicorn, Render Blueprint | Containerized web service |
+
+The dashboard source lives in `dashboard/`. Its committed production bundle is in `tdea/api/dashboard/`, which Flask serves. Node.js and npm are needed to develop or rebuild the dashboard, but not to run the packaged Python application.
+
+## Architecture
+
+~~~mermaid
+flowchart TB
+    browser["Browser"]
+    react["React dashboard<br/>Chart.js visualizations"]
+    flask["Flask application<br/>static dashboard + REST API"]
+    service["AnalysisService<br/>request validation, progress, cancellation"]
+    github["GitHub REST API<br/>public repository metadata check"]
+    clone["GitPython + Git<br/>clone and commit history"]
+    analyzer["Radon + isolated Pylint<br/>Python source analysis"]
+    aggregate["Commit aggregation<br/>Debt Scores, patterns, risk ranking"]
+    productdb[("Product store<br/>SQLite locally / PostgreSQL when hosted")]
+    cli["tdea research CLI"]
+    research["ResearchService<br/>RG1 / RG10 workflows"]
+    researchdb[("Separate SQLite<br/>research stores")]
+    harness["Optional RG10 harness"]
+    docker["Docker sandbox<br/>network disabled"]
+
+    browser --> react
+    react -->|"HTTP requests to /api"| flask
+    flask --> service
+    service --> github
+    service --> clone
+    clone --> analyzer
+    analyzer --> aggregate
+    aggregate --> productdb
+    productdb -->|"results and progress"| flask
+    cli --> research
+    research --> researchdb
+    harness -.->|assembles RG10 bundle| research
+    harness --> docker
+~~~
+
+The web API validates a repository before starting analysis. Analysis runs in a background thread, and the dashboard requests progress and stored results through the same Flask API. The product store can use SQLite for local work or PostgreSQL through `DATABASE_URL`. Research databases remain separate SQLite stores.
+
+The web analyzer reads source for static analysis; it does not import or run the repository as an application. The RG10 research harness is a separate tool: it can execute prepared study outputs inside a constrained Docker sandbox with networking disabled.
+
+## Project structure
+
+~~~text
+.
+├── dashboard/                 React/Vite dashboard source
+│   └── src/views/              Dashboard pages
+├── docs/
+│   ├── research/               RG10 harness documentation
+│   ├── screenshots/            Genuine dashboard screenshots
+│   └── verification/           Test and metric-validation records
+├── harness/
+│   ├── docker/                 RG10 sandbox image
+│   └── rg10_harness/           RG10 preparation, runner, and sandbox tools
+├── tdea/
+│   ├── aggregator/             Analysis orchestration, persistence, scoring, exports
+│   ├── analyzer/               Product metrics and research analyzers
+│   │   └── research/
+│   │       ├── rg1/
+│   │       └── rg10/
+│   ├── api/                    Flask app, CLI, routes, PDF reporting
+│   │   └── dashboard/          Committed production dashboard bundle
+│   └── git_handler/            GitHub checks, URL validation, Git history and clones
+├── tests/                      API, product, research, browser, and harness tests
+├── tools/                      Quality gates and metric utilities
+├── Dockerfile                  Render web-service image
+├── pyproject.toml               Python package and dependency configuration
+└── render.yaml                  Render Blueprint
+~~~
 
 ## Requirements
 
-* Python 3.10, 3.11 or 3.12. Research runs need Python 3.11 in a virtual environment
-  (NFR-24).
-* The `git` command on the PATH (GitPython calls it to clone and check out commits).
-  Most systems already have it. Note: SRS v2.3, section 2.4, does not list Git as a
-  prerequisite; this is recorded as an open point, not changed here.
-* Internet access for the GitHub check and the clone; the analysis itself runs offline.
+- Python 3.10, 3.11, or 3.12.
+- Git installed and available on `PATH`; GitPython invokes Git to clone repositories.
+- Internet access to check GitHub repository metadata and clone the repository being analyzed.
+- Node.js with npm only if you plan to develop or rebuild the dashboard.
+- Docker only for the optional RG10 sandbox workflow or to build the deployment image.
 
-Node.js is **not** needed to run TDEA: the dashboard's production build is committed in
-`tdea/api/dashboard` and installed with the package (CON-06).
+## Installation and local run
 
-## Install
+Clone the repository and create a virtual environment:
 
-```bash
-python3.11 -m venv .venv
-source .venv/bin/activate          # Windows: .venv\Scripts\activate
-python -m pip install .            # or: python -m pip install -e ".[dev]" for development
-tdea --help
-```
+~~~bash
+git clone https://github.com/ThE-GuY-sHuBhAm/Technical-Debt.git
+cd Technical-Debt
+python -m venv .venv
+~~~
 
-## Run a product analysis in the browser
+Activate it:
 
-```bash
-tdea serve                         # http://127.0.0.1:5000
-```
+~~~bash
+# macOS / Linux
+source .venv/bin/activate
+~~~
 
-Open http://127.0.0.1:5000, paste a public repository URL such as
-`https://github.com/psf/requests`, and press **Analyse**. A Personal Access Token is
-optional; it raises GitHub's rate limit, is used for that request only and is never
-stored. The progress bar shows each commit as it is analysed; **Cancel** stops the
-analysis after the current commit.
+~~~powershell
+# Windows PowerShell
+.\.venv\Scripts\Activate.ps1
+~~~
 
-Repositories with more than 100 commits are sampled: every N-th commit (default N = 2)
-plus the latest one. Results are stored in `~/.tdea/tdea.db` (change it with
-`tdea serve --store PATH`), so a repository already analysed opens at once.
+Install the package and development dependencies:
 
-The dashboard sections are Repository Overview, Metric Trends (five charts), High-Risk
-Files, Commit History (with a per-file drill-down for any commit), Export (CSV and PDF)
-and Research Comparison.
+~~~bash
+python -m pip install -e ".[dev]"
+~~~
 
-### Public interview demo
+To install only the application’s runtime dependencies, use `python -m pip install .` instead.
 
-For the small no-cost Render setup, see [the deployment guide](docs/render-free-demo.md).
-It runs the existing dashboard and API, uses Neon PostgreSQL for persistent product
-results, and accepts any public GitHub repository URL. The local SQLite default and
-separate RG1/RG10 research stores remain unchanged.
+For local PostgreSQL development, install the deployment extra together with the development extra:
 
-`tdea serve --host` and `--port` change the address. The server is Flask's built-in
-server, meant for one user on the same computer.
+~~~bash
+python -m pip install -e ".[dev,deployment]"
+~~~
 
-### REST API
+Start the web application:
 
-The dashboard uses the API below; it can also be called directly. Every error has the
-body `{"error": {"type", "cause", "action"}}`.
+~~~bash
+tdea serve
+~~~
+
+Open [http://127.0.0.1:5000](http://127.0.0.1:5000). By default, the local product database is `~/.tdea/tdea.db`. The server defaults to host `127.0.0.1` and port `5000`. Use `tdea serve --help` for supported options, including `--host`, `--port`, and `--store`.
+
+The tdea serve command uses the built-in Flask development server; the hosted Docker deployment uses Gunicorn. The Python package includes the committed dashboard bundle, so the local web application does not need Node.js.
+
+## Environment variables
+
+No environment variables are required for the default local SQLite setup.
+
+| Variable | When it is used | Purpose |
+| --- | --- | --- |
+| `DATABASE_URL` | Optional locally; set for hosted PostgreSQL | Selects the product database. If absent, the web product uses SQLite at `~/.tdea/tdea.db`. Research stores remain separate SQLite databases. |
+| `PORT` | Container deployment | The Docker command binds Gunicorn to this platform-provided port; it falls back to `10000` if unset. |
+| `TDEA_GITHUB_TOKEN` | Optional headless research runs | Supplies a GitHub Personal Access Token to the research CLI. Alternatively, use `tdea research run RUN_FILE --ask-token` for a hidden prompt. |
+| `TDEA_BROWSER_TESTS` | Optional browser tests | Set to `1` to enable Selenium browser tests in `tests/browser`. |
+| `TDEA_CHROME_BINARY` | Optional browser tests | Path to a Chrome or Chromium executable when automatic browser discovery is unsuitable. |
+| `TDEA_CHROMEDRIVER` | Optional browser tests | Path to a matching ChromeDriver executable when automatic driver discovery is unsuitable. |
+
+The web dashboard accepts an optional GitHub token per analysis request. It is sent only for the repository metadata check and is not stored. Do not place a personal token in source code, the database URL, or a public issue.
+
+## Tests and quality checks
+
+Install the development extra as shown above, then run:
+
+~~~bash
+python -m pytest
+python tools/check_pylint_scores.py --min-score 8.0
+python -m pydocstyle tdea tests tools harness
+python tools/check_dashboard_paths.py
+~~~
+
+Browser acceptance tests are skipped by default. To run them, install a compatible Chrome/Chromium browser and use Selenium Manager or configure `TDEA_CHROME_BINARY` and `TDEA_CHROMEDRIVER`:
+
+~~~bash
+TDEA_BROWSER_TESTS=1 python -m pytest tests/browser -v
+~~~
+
+PowerShell equivalent:
+
+~~~powershell
+$env:TDEA_BROWSER_TESTS = "1"
+python -m pytest tests/browser -v
+~~~
+
+## Dashboard development
+
+Start the backend with `tdea serve` in one terminal. In a second terminal:
+
+~~~bash
+cd dashboard
+npm ci
+npm run dev
+~~~
+
+Open the Vite development URL shown in the terminal (normally `http://127.0.0.1:5173`). Vite proxies `/api` requests to the local Flask server at `http://127.0.0.1:5000`.
+
+Build the dashboard bundle with:
+
+~~~bash
+npm run build
+~~~
+
+The build writes to `tdea/api/dashboard/`. This generated bundle is package data and should be included when updating dashboard source.
+
+## Headless research tools
+
+The `tdea research` command group provides separate operations for YAML run files:
+
+~~~bash
+tdea research validate RUN_FILE
+tdea research run RUN_FILE
+tdea research run RUN_FILE --ask-token
+tdea research status RUN_FILE
+tdea research export --store STORE --out DIR --format csv RUN_ID
+~~~
+
+Research validation checks a run file without starting a run. Research runs can be started or resumed, and the export command writes records from completed runs. Research runs require Python 3.11 with the pinned Pylint 4.1.1, Astroid 4.3.3, and Radon 6.0.1 environment; the web product supports Python 3.10–3.12. The research CLI’s optional `TDEA_GITHUB_TOKEN` is separate from the per-request token field in the web dashboard.
+
+The `harness/` package contains the optional RG10 harness. Its real-Docker smoke-test setup and requirements are documented in [docs/research/rg10-harness-smoke-test.md](docs/research/rg10-harness-smoke-test.md).
+
+## REST API
+
+The dashboard and external clients use the Flask API. Repository IDs below are integer IDs returned by TDEA. The health endpoint is `GET /healthz`.
 
 | Method and path | Purpose |
 | --- | --- |
-| `POST /api/analyses` `{url, token?, sampling_n?, refresh?}` | Start an analysis (202) or answer from the cache (200) |
-| `POST /api/comparisons` `{url_1, url_2, token?, sampling_n?}` | Analyse two repositories in sequence |
-| `GET /api/repositories`, `GET /api/repositories/<id>` | Overview and live progress |
-| `POST /api/repositories/<id>/cancel` | Stop the running analysis |
-| `GET /api/repositories/<id>/commits[/<sha>]` | Per-commit series; one commit's files |
-| `GET /api/repositories/<id>/high-risk`, `/patterns` | Top-ten files; debt patterns |
-| `GET /api/repositories/<id>/metrics?metric=&sha=&path=` | One stored metric, filtered |
-| `GET /api/repositories/<id>/export.csv`, `/report.pdf` | Downloads |
-| `GET /api/comparison?repo_1=&repo_2=`, `/api/comparison.csv?…` | Comparison data and CSV |
+| `POST /api/analyses` | Submit one repository. JSON fields: `url`, optional `sampling_n`, `refresh`, and `token`. Returns `202` for a new analysis or `200` when results are already cached. |
+| `POST /api/comparisons` | Submit two repositories for sequential analysis. JSON fields: `url_1`, `url_2`, and optional `sampling_n`, `refresh`, and `token`. |
+| `GET /api/repositories` | List repositories in the product store. |
+| `GET /api/repositories/{id}` | Get repository overview and current progress, if running. |
+| `POST /api/repositories/{id}/cancel` | Request cancellation of an active analysis. |
+| `GET /api/repositories/{id}/commits` | Get analyzed commit series for charts and history. |
+| `GET /api/repositories/{id}/commits/{sha}` | Get per-file details for one analyzed commit. |
+| `GET /api/repositories/{id}/high-risk` | Get the ranked high-risk file list. |
+| `GET /api/repositories/{id}/patterns` | Get detected Debt Score patterns. |
+| `GET /api/repositories/{id}/metrics?metric=…&sha=…&path=…` | Query a required metric name; optionally filter by commit SHA and file path. |
+| `GET /api/repositories/{id}/export.csv` | Download the metrics CSV. |
+| `GET /api/repositories/{id}/report.pdf` | Download the repository PDF report. |
+| `GET /api/comparison?repo_1=…&repo_2=…` | Get two-repository comparison data. |
+| `GET /api/comparison.csv?repo_1=…&repo_2=…` | Download comparison data as CSV. |
 
-## Research engine
+API errors use the JSON shape `{"error": {"type": "...", "cause": "...", "action": "..."}}`. The GitHub token may be passed in the analysis JSON body as `token` or through the `X-GitHub-Token` request header; it is not accepted in a URL query string.
 
-```bash
-tdea research validate RUN_FILE    # check a run file without side effects
-tdea research run RUN_FILE         # start or resume a run
-tdea research status RUN_FILE      # list runs and their units
-tdea research export --store STORE --out DIR [--format csv|json|jsonl] RUN_ID...  # FR-62
-```
+## Deployment
 
-Run files, exit codes and stores are specified in the SRS (section 4.5) and the Spec
-Freeze. Real RG1 runs are refused until the versioned smell lists exist (CL-03).
+The repository includes a Render Blueprint in `render.yaml` and a Dockerfile at the repository root. The configured service is a free Docker web service named `tdea-demo` with a `/healthz` health check. To deploy it:
 
-### RG10 research harness (not part of TDEA)
+1. Connect the repository to Render and select the `main` branch and root `render.yaml` Blueprint.
+2. Set `DATABASE_URL` to a PostgreSQL connection string in Render’s environment-variable prompt. Keep the connection string private; do not commit it.
+3. Deploy the Blueprint and confirm that `/healthz` returns HTTP 200 before opening the dashboard.
 
-TDEA never runs model-generated code (NFR-26). Under the Spec Freeze's Option B, the
-separate research harness in `harness/` does: it builds each modified module with TDEA's
-`prepare_module`, runs the import and the declared tests in a Docker container with no
-network, and assembles the bundle that `tdea research run` evaluates. It does no
-generation. It is not installed with TDEA.
+The Docker image installs the `deployment` extra (Gunicorn and Psycopg 3) and the Git executable. It serves the committed dashboard bundle; a Node build is not part of the container build. On startup, TDEA creates its product tables in the selected PostgreSQL database. It refuses to use a product database containing unrelated tables. The `DATABASE_URL` setting only selects the web product store; research stores are not moved to PostgreSQL.
 
-```bash
-docker build -t tdea-rg10-sandbox harness/docker
-PYTHONPATH=harness python -m rg10_harness assemble --materials M --generation G --out BUNDLE --bundle-id ID --image tdea-rg10-sandbox
-```
+The deployment is public and has no login or user accounts. Repository results are shared by visitors to that service. Render’s free services can sleep while idle and use an ephemeral local filesystem; the external PostgreSQL database is used to persist web-product results. Review the provider’s current limits in the [Render Blueprint documentation](https://render.com/docs/infrastructure-as-code) and [free service documentation](https://render.com/docs/free).
 
-To check the sandbox on your own machine before any real output runs, follow the
-real-Docker smoke test in [docs/research/rg10-harness-smoke-test.md](docs/research/rg10-harness-smoke-test.md).
+## Known limitations
 
-## Develop
-
-```bash
-python -m pip install -e ".[dev]"
-python -m pytest                                    # all tests
-python tools/check_pylint_scores.py --min-score 8.0 # NFR-12 gate
-python -m pydocstyle tdea tests tools harness       # NFR-15
-python tools/check_dashboard_paths.py               # research commits leave the dashboard alone
-```
-
-The dashboard's sources are in `dashboard/` (React 18, Chart.js 4, Vite 5):
-
-```bash
-cd dashboard
-npm ci
-npm run dev      # development server on http://127.0.0.1:5173, /api proxied to tdea serve
-npm run build    # writes tdea/api/dashboard; commit the result
-```
-
-## Status (23 October 2026)
-
-This is work in progress on the `sprint-implementation` branch. The product and the
-research engine are implemented and pass the automated tests on fixture repositories;
-none of that is acceptance evidence on its own. Scoring rules that the SRS leaves open
-(OI-01 to OI-06) follow the SRS Appendix B proposals and are marked as provisional in
-the code. Most browser (Selenium) cases of the test workbook are automated in
-`tests/browser` and run in the CI job "browser (Selenium, headless Chrome)". That is
-developer evidence: the workbook's result columns are unchanged, and TC-010, TC-011 and
-TC-013 are not executed (`docs/verification/workbook-browser-cases.md`). Change request
-CR-01, which would take Selenium automation out of scope, is pending approval; until a
-decision those cases remain in scope. The workbook's database, API and export cases are
-automated in `tests/product/test_workbook_backend_cases.py`
-(`docs/verification/workbook-backend-cases.md`); open points they found are listed in
-`docs/verification/open-decisions.md`. `docs/verification/workbook-coverage.md` lists all
-145 workbook cases with their status. `tools/validate_metrics.py` checks stored metrics
-against the radon and Pylint command lines (`docs/verification/metric-validation.md`).
-
-The FR-03 GitHub check is tested against mocked answers everywhere except the CI job
-"live GitHub API (FR-03)", which runs `tests/product/test_github_live.py` against the
-real api.github.com. To run those tests yourself on a machine that can reach GitHub:
-
-```bash
-TDEA_LIVE_GITHUB=1 python -m pytest tests/product/test_github_live.py -v
-```
-
-The browser cases need Chrome and a matching ChromeDriver (Selenium Manager finds them,
-or set `TDEA_CHROME_BINARY` and `TDEA_CHROMEDRIVER`):
-
-```bash
-TDEA_BROWSER_TESTS=1 python -m pytest tests/browser -v
-```
+- Only public GitHub repositories are accepted, and only Python source files are measured.
+- Repository history is cloned before commit sampling. A large repository can therefore require substantial network transfer and analysis time even when only some commits are measured.
+- Above 100 commits, analysis is sampled. Results describe selected commits, not every change.
+- Pylint messages are produced with Pylint’s default configuration in an isolated process; repository-specific Pylint configuration is not used.
+- The Debt Score is a heuristic based on normalized signals and provisional scoring choices. Use it to explore a repository’s trend, not as a universal quality grade or an absolute cross-repository ranking.
+- The public demo has no authentication. Anyone with its URL can submit public repository URLs and view shared results.
+- The web service runs one process and permits one active analysis at a time. Another submission can be rejected while an analysis is running.
+- GitHub API rate limits can prevent a new repository check. A token can be supplied per request in the dashboard; unauthenticated API traffic has a lower limit.
+- Free hosting may spin down while idle. The first request after sleep may take longer, and local container files are not durable; keep product results in PostgreSQL.
