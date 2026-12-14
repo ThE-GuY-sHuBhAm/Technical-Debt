@@ -1,10 +1,14 @@
-# TDEA — Technical Debt Evolution Evaluator
+# DebtArc — Technical Debt Evolution Evaluator
 
-TDEA analyzes how selected software-maintainability signals change across the Git history of a public GitHub repository. It focuses on Python source files and presents the results in a browser dashboard.
+**Live demo:** [Open DebtArc on Render](https://tdea-demo.onrender.com/)
 
-A single code-quality report describes a repository at one point in time. TDEA adds a historical view: it measures selected signals at analyzed commits, calculates a repository-level Debt Score for each commit, and makes changes easier to explore.
+DebtArc is the project name used for presentation. The existing Python package and CLI retain the `tdea` identifier, and the captured dashboard screens show the current TDEA interface.
 
-TDEA contains two related but separate areas:
+DebtArc analyzes how selected software-maintainability signals change across the Git history of a public GitHub repository. It focuses on Python source files and presents the results in a browser dashboard.
+
+A single code-quality report describes a repository at one point in time. DebtArc adds a historical view: it measures selected signals at analyzed commits, calculates a repository-level Debt Score for each commit, and makes changes easier to explore.
+
+DebtArc contains two related but separate areas:
 
 - The **web product** accepts public GitHub repository URLs, analyzes Python files, stores results, and serves an interactive dashboard and REST API.
 - The **headless research tools** implement RG1 and RG10 workflows. They are separate from the web product’s repository analysis and use separate SQLite research stores.
@@ -22,7 +26,7 @@ TDEA contains two related but separate areas:
 
 ### Metrics and interpretation
 
-For each analyzed Python file, TDEA records:
+For each analyzed Python file, DebtArc records:
 
 - Lines of code, source lines of code, comments, and blank lines.
 - Cyclomatic complexity and Radon rank for functions and methods.
@@ -30,7 +34,7 @@ For each analyzed Python file, TDEA records:
 - Pylint message counts for convention, refactor, warning, and error categories.
 - Smell density, calculated as counted Pylint messages per source line of code.
 
-TDEA aggregates these values by commit and calculates a 0–100 Debt Score using normalized mean cyclomatic complexity, mean smell density, inverse Maintainability Index, and source-line growth:
+DebtArc aggregates these values by commit and calculates a 0–100 Debt Score using normalized mean cyclomatic complexity, mean smell density, inverse Maintainability Index, and source-line growth:
 
 ~~~text
 Debt Score = 100 × (
@@ -58,10 +62,7 @@ The comparison view is named **Research Comparison** in the dashboard navigation
 
 ## Screenshots
 
-These are genuine captures of the TDEA dashboard. They show a sample public repository; results depend on the repository analyzed.
-
-<details>
-<summary>View dashboard screenshots</summary>
+These genuine screenshots capture the existing dashboard while it displays TDEA branding. They show a sample public repository; results depend on the repository analyzed.
 
 ### New analysis
 
@@ -94,8 +95,6 @@ These are genuine captures of the TDEA dashboard. They show a sample public repo
 ### Repository comparison
 
 ![Two-repository comparison view](docs/screenshots/research-comparison.png)
-
-</details>
 
 ## Technology stack
 
@@ -312,7 +311,7 @@ The `harness/` package contains the optional RG10 harness. Its real-Docker smoke
 
 ## REST API
 
-The dashboard and external clients use the Flask API. Repository IDs below are integer IDs returned by TDEA. The health endpoint is `GET /healthz`.
+The dashboard and external clients use the Flask API. Repository IDs below are integer IDs returned by DebtArc. The health endpoint is `GET /healthz`.
 
 | Method and path | Purpose |
 | --- | --- |
@@ -341,7 +340,7 @@ The repository includes a Render Blueprint in `render.yaml` and a Dockerfile at 
 2. Set `DATABASE_URL` to a PostgreSQL connection string in Render’s environment-variable prompt. Keep the connection string private; do not commit it.
 3. Deploy the Blueprint and confirm that `/healthz` returns HTTP 200 before opening the dashboard.
 
-The Docker image installs the `deployment` extra (Gunicorn and Psycopg 3) and the Git executable. It serves the committed dashboard bundle; a Node build is not part of the container build. On startup, TDEA creates its product tables in the selected PostgreSQL database. It refuses to use a product database containing unrelated tables. The `DATABASE_URL` setting only selects the web product store; research stores are not moved to PostgreSQL.
+The Docker image installs the `deployment` extra (Gunicorn and Psycopg 3) and the Git executable. It serves the committed dashboard bundle; a Node build is not part of the container build. On startup, DebtArc creates its product tables in the selected PostgreSQL database. It refuses to use a product database containing unrelated tables. The `DATABASE_URL` setting only selects the web product store; research stores are not moved to PostgreSQL.
 
 The deployment is public and has no login or user accounts. Repository results are shared by visitors to that service. Render’s free services can sleep while idle and use an ephemeral local filesystem; the external PostgreSQL database is used to persist web-product results. Review the provider’s current limits in the [Render Blueprint documentation](https://render.com/docs/infrastructure-as-code) and [free service documentation](https://render.com/docs/free).
 
