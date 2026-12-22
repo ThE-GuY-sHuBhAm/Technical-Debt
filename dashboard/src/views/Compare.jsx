@@ -4,6 +4,8 @@
 // error appears under its own field, and both fields keep their values (TC-115).
 import { useState } from 'react';
 import { api, downloads } from '../api.js';
+import Icon from '../Icon.jsx';
+import TokenLabel from '../TokenLabel.jsx';
 import { ComparisonChart } from '../charts.jsx';
 import { ErrorPanel, Loaded, useLoad } from '../common.jsx';
 import { formatNumber } from '../format.js';
@@ -35,8 +37,11 @@ function Chooser({ first, second }) {
   };
 
   return (
-    <section className="panel stack">
-      <h1>Research comparison</h1>
+    <section className="panel stack chooser">
+      <header>
+        <h1>Research comparison</h1>
+        <p className="muted">Compare Debt Score timelines and statistics for two repositories.</p>
+      </header>
       <Loaded state={history} what="the analysis history">
         {(rows) => {
           const complete = rows.filter((row) => row.status === 'Complete');
@@ -48,16 +53,16 @@ function Chooser({ first, second }) {
               event.preventDefault();
               navigate(href('/compare', { repo_1: left, repo_2: right }));
             }}>
-              <label htmlFor="repo-1">Repository 1 (from the analysis history)</label>
+              <label htmlFor="repo-1">First repository</label>
               <select id="repo-1" value={left} onChange={(event) => setLeft(event.target.value)}>
-                <option value="">Choose…</option>{options}
+                <option value="">Choose from history…</option>{options}
               </select>
-              <label htmlFor="repo-2">Repository 2 (from the analysis history)</label>
+              <label htmlFor="repo-2">Second repository</label>
               <select id="repo-2" value={right} onChange={(event) => setRight(event.target.value)}>
-                <option value="">Choose…</option>{options}
+                <option value="">Choose from history…</option>{options}
               </select>
               <div className="actions">
-                <button type="submit" disabled={!left || !right || left === right}>Compare</button>
+                <button type="submit" disabled={!left || !right || left === right}><Icon name="compare" />Compare</button>
                 {left && left === right && <span className="hint">Choose two different repositories.</span>}
               </div>
             </form>
@@ -77,7 +82,7 @@ function Chooser({ first, second }) {
             placeholder="https://github.com/owner/repository" aria-invalid={error?.field === 'url_2'}
             onChange={(event) => setUrls({ ...urls, url_2: event.target.value })} />
           {error?.field === 'url_2' && <ErrorPanel error={error} />}
-          <label htmlFor="pair-token">Personal Access Token (optional)</label>
+          <TokenLabel htmlFor="pair-token" />
           <input id="pair-token" type="password" autoComplete="off" value={urls.token}
             onChange={(event) => setUrls({ ...urls, token: event.target.value })} />
           <div className="actions">
@@ -135,7 +140,7 @@ function Result({ first, second }) {
             <p className="muted">Trend is the sign of the least-squares slope of the Debt Score
               over commit sequence; slopes within ±0.1 per commit count as Stable.</p>
             <div className="actions">
-              <a className="button" href={downloads.comparisonCsv(first, second)} download>
+              <a className="button" href={downloads.comparisonCsv(first, second)} download><Icon name="export" />
                 Download comparison CSV</a>
             </div>
           </section>
@@ -149,7 +154,7 @@ export default function Compare({ params }) {
   const first = params.get('repo_1');
   const second = params.get('repo_2');
   return (
-    <div className="stack">
+    <div className="stack comparison">
       <Chooser first={first} second={second} />
       {first && second && <Result first={first} second={second} />}
     </div>

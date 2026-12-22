@@ -3,6 +3,7 @@
 // Research Comparison view. The selected repository travels in the ?repo= parameter,
 // so every section has its own address.
 import { api } from './api.js';
+import Icon, { ArcMark } from './Icon.jsx';
 import { ErrorPanel, useLoad } from './common.jsx';
 import { href, Link, useRoute } from './router.jsx';
 import Commits from './views/Commits.jsx';
@@ -17,7 +18,7 @@ import Trends from './views/Trends.jsx';
 const SECTIONS = [
   { path: '/overview', label: 'Repository Overview', view: Overview },
   { path: '/trends', label: 'Metric Trends', view: Trends },
-  { path: '/high-risk', label: 'High-Risk Files', view: HighRisk },
+  { path: '/high-risk', icon: 'risk', label: 'High-Risk Files', view: HighRisk },
   { path: '/commits', label: 'Commit History', view: Commits },
   { path: '/export', label: 'Export', view: Export },
 ];
@@ -26,33 +27,33 @@ function RepositoryName({ repo }) {
   const overview = useLoad(() => api.overview(repo), [repo]);
   if (!overview.data) return null;
   return <span className="current-repo" title={overview.data.url}>
-    {overview.data.owner}/{overview.data.name}</span>;
+    <Icon name="repo" />{overview.data.owner}/{overview.data.name}</span>;
 }
 
 function Navigation({ path, repo }) {
   return (
     <header className="topbar">
       <div className="topbar-inner">
-        <Link to="/" className="brand">TDEA</Link>
+        <Link to="/" className="brand"><ArcMark />DebtArc</Link>
+        {repo && <RepositoryName repo={repo} />}
         <nav aria-label="Dashboard sections">
           <ul>
-            <li><Link to="/" aria-current={path === '/' ? 'page' : undefined}>New analysis</Link></li>
+            <li><Link to="/" aria-current={path === '/' || path === '/index.html' ? 'page' : undefined}>
+              <Icon name="new" />New analysis</Link></li>
+            <li><Link to="/compare" aria-current={path === '/compare' ? 'page' : undefined}>
+              <Icon name="compare" />Research Comparison</Link></li>
+          </ul>
+          {repo && <ul className="repo-tabs">
             {SECTIONS.map((section) => (
               <li key={section.path}>
-                {repo ? (
-                  <Link to={href(section.path, { repo })}
-                    aria-current={path === section.path ? 'page' : undefined}>{section.label}</Link>
-                ) : (
-                  <span className="disabled" aria-disabled="true"
-                    title="Open an analysed repository first">{section.label}</span>
-                )}
+                <Link to={href(section.path, { repo })}
+                  aria-current={path === section.path ? 'page' : undefined}>
+                  <Icon name={section.icon ?? section.path.slice(1)} />{section.label}
+                </Link>
               </li>
             ))}
-            <li><Link to="/compare" aria-current={path === '/compare' ? 'page' : undefined}>
-              Research Comparison</Link></li>
-          </ul>
+          </ul>}
         </nav>
-        {repo && <RepositoryName repo={repo} />}
       </div>
     </header>
   );
@@ -81,7 +82,7 @@ export default function App() {
     body = repo ? <View key={repo} repo={repo} sha={params.get('sha')} /> : <NeedsRepository />;
   } else {
     body = (
-      <ErrorPanel error={{ type: 'Page not found', cause: `TDEA has no page at ${path}.`,
+      <ErrorPanel error={{ type: 'Page not found', cause: `DebtArc has no page at ${path}.`,
         action: 'Use the navigation bar, or go back to the Home page.' }} />
     );
   }

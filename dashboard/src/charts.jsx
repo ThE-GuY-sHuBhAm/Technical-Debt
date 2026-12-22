@@ -14,6 +14,7 @@ import annotationPlugin from 'chartjs-plugin-annotation';
 import zoomPlugin from 'chartjs-plugin-zoom';
 import { Bar, Line } from 'react-chartjs-2';
 import { useTheme } from './theme.js';
+import Icon from './Icon.jsx';
 import { formatNumber, shortSha, utcDate } from './format.js';
 
 // The Selenium acceptance tests (tests/browser) read each chart's data, point positions
@@ -25,6 +26,7 @@ const automationHook = {
 
 ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, BarElement, Title,
   Tooltip, Legend, Filler, annotationPlugin, zoomPlugin, automationHook);
+ChartJS.defaults.font.family = 'Geist, "Segoe UI", sans-serif';
 
 const COMMIT_AXIS = 'Commit sequence (1 = oldest analysed commit)';
 export const SPIKE = 'Debt Spike';
@@ -68,10 +70,12 @@ function baseOptions(theme, { title, yTitle, points, onSelect, yMin, yMax, stack
     },
     plugins: {
       title: { display: true, text: title, color: theme.ink, align: 'start',
-        font: { size: 15, weight: '600' }, padding: { bottom: 8 } },
+        font: { size: 17, weight: '600' }, padding: { bottom: 5 } },
       legend: { position: 'top', align: 'start',
-        labels: { color: theme.inkSecondary, usePointStyle: true, boxWidth: 10 } },
+        labels: { color: theme.inkSecondary, usePointStyle: true, boxWidth: 8, padding: 14 } },
       tooltip: {
+        backgroundColor: theme.ink, bodyColor: theme.surface, titleColor: theme.surface,
+        footerColor: theme.surface, padding: 13, cornerRadius: 9, bodySpacing: 5,
         filter: (item) => item.raw !== null && item.raw !== undefined,
         callbacks: points ? {
           title: (items) => {
@@ -101,7 +105,7 @@ function ChartFrame({ label, chartRef, children, note }) {
       <figcaption className="chart-tools">
         <span className="muted">{note ?? 'Drag across the chart or Ctrl + scroll to zoom.'}</span>
         <button type="button" className="ghost" onClick={() => chartRef.current?.resetZoom()}>
-          Reset zoom
+          <Icon name="reset" size={15} />Reset zoom
         </button>
       </figcaption>
     </figure>

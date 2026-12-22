@@ -82,13 +82,15 @@ export function SortableTable({ rows }) {
 export default function HighRisk({ repo }) {
   const rows = useLoad(() => api.highRisk(repo), [repo]);
   return (
-    <section className="panel stack">
-      <h1>High-risk files</h1>
-      <p className="muted">
-        Files are ranked by the mean of their normalised mean cyclomatic complexity and
-        normalised mean smell density over the analysed commits; risk classes are terciles
-        of that score. Select a column heading to sort by it; select it again to reverse.
-      </p>
+    <section className="stack risk-page">
+      <header>
+        <h1>High-risk files</h1>
+        <p className="muted">
+          Files are ranked by the average of normalised mean cyclomatic complexity and mean smell
+          density across analysed commits. Risk classes are terciles of that score.
+          Select a heading to sort or reverse the order.
+        </p>
+      </header>
       <Loaded state={rows} what="the high-risk files">
         {(data) => (data.length === 0 ? <p className="muted">No files were measured.</p>
           : <SortableTable rows={data} />)}

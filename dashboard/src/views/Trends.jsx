@@ -11,7 +11,10 @@ export default function Trends({ repo }) {
   const select = (sha) => navigate(href('/commits', { repo, sha }));
   return (
     <div className="stack">
-      <h1>Metric trends</h1>
+      <header>
+        <h1>Metric trends</h1>
+        <p className="muted">Select a point on any chart to inspect the files at that commit.</p>
+      </header>
       <Loaded state={series} what="the metric series">
         {(points) => (
           <div className="chart-grid">
