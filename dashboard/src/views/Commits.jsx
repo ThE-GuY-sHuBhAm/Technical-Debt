@@ -88,7 +88,10 @@ export default function Commits({ repo, sha }) {
   const series = useLoad(() => api.series(repo), [repo]);
   return (
     <div className="stack">
-      <h1>Commit history</h1>
+      <header>
+        <h1>Commit history</h1>
+        <p className="muted">Select a commit to inspect its files and function complexity.</p>
+      </header>
       {sha && <DrillDown repo={repo} sha={sha} />}
       <section className="panel">
         <Loaded state={series} what="the commit history">
@@ -118,7 +121,7 @@ export default function Commits({ repo, sha }) {
                       <td className="num">{point.sloc}</td>
                       <td className="num">{formatNumber(point.debt_score, 2)}</td>
                       <td className="num">{formatNumber(point.debt_delta, 2, true)}</td>
-                      <td>{point.classification}</td>
+                      <td><span className="classification" data-kind={point.classification}>{point.classification}</span></td>
                     </tr>
                   ))}
                 </tbody>

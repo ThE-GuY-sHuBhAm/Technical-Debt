@@ -32,7 +32,7 @@ export function ErrorPanel({ error, children }) {
 
 /** A placeholder while data loads. */
 export function Loading({ what = 'results' }) {
-  return <p className="muted" aria-live="polite">Loading {what}…</p>;
+  return <p className="muted loading" aria-live="polite">Loading {what}…</p>;
 }
 
 /** Render ``children(data)`` once loaded, or the loading line, or the error panel. */

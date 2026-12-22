@@ -1,6 +1,7 @@
 // Repository Overview (FR-30, FR-35, FR-29): the summary card, the Debt Score timeline
 // and the debt patterns found in it.
 import { api } from '../api.js';
+import Icon from '../Icon.jsx';
 import { DebtScoreChart } from '../charts.jsx';
 import { ErrorPanel, Loaded, useLoad } from '../common.jsx';
 import { shortSha, utcDate } from '../format.js';
@@ -13,7 +14,7 @@ export function OverviewCard({ overview }) {
         <p className="eyebrow">Repository</p>
         <h1>{overview.name}</h1>
         <p className="muted">Owner {overview.owner} · <a href={overview.url} target="_blank"
-          rel="noreferrer">{overview.url}</a></p>
+          rel="noreferrer">{overview.url} <Icon name="external" size={14} /></a></p>
       </div>
       <dl className="facts">
         <div><dt>Status</dt><dd><span className={`status status-${overview.status.toLowerCase()}`}>

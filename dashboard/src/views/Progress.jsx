@@ -4,6 +4,7 @@
 // once a second.
 import { useEffect, useState } from 'react';
 import { api } from '../api.js';
+import Icon from '../Icon.jsx';
 import { ErrorPanel } from '../common.jsx';
 import { duration, shortSha } from '../format.js';
 import { href, Link, navigate } from '../router.jsx';
@@ -82,7 +83,7 @@ export default function Progress({ params }) {
   const failed = (rows ?? []).filter((row) => row.status === 'Error');
 
   return (
-    <section className="panel stack">
+    <section className="panel stack progress-panel">
       <h1>Analysis in progress</h1>
       <ErrorPanel error={error} />
       {(rows ?? []).map((row) => {
@@ -92,7 +93,7 @@ export default function Progress({ params }) {
           <div key={row.repository_id} className="progress-block">
             <div className="progress-head">
               <strong>{row.owner}/{row.name}</strong>
-              <span className="muted">Elapsed {duration(elapsed)}</span>
+              <span className="muted"><Icon name="clock" size={16} />Elapsed {duration(elapsed)}</span>
             </div>
             <div className="bar" role="progressbar" aria-valuemin={0} aria-valuemax={100}
               aria-valuenow={percent} aria-label={`Progress of ${row.owner}/${row.name}`}>

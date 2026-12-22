@@ -93,10 +93,12 @@ def test_tc009_missing_repository_is_not_found_and_not_cloned(dashboard: Dashboa
 
 
 def test_tc012_token_field_is_masked_optional_and_not_needed(dashboard: Dashboard) -> None:
-    """TC-012: the PAT field is a password field marked optional; the analysis starts."""
+    """TC-012: the masked PAT field offers generation help and can be left empty."""
     dashboard.open("/", "#token")
     assert dashboard.find("#token").get_attribute("type") == "password"
-    assert "(optional)" in dashboard.text('label[for="token"]')
+    assert dashboard.text('label[for="token"]') == "Personal Access Token"
+    dashboard.find('button[aria-controls="token-instructions"]').click()
+    assert "Generate token" in dashboard.text("#token-instructions")
     submit(dashboard, url_for("no-token"))
     assert left_home(dashboard).startswith("/progress?repo=")
     assert dashboard.tdea.github.requests[-1] == ("tdea-fixtures/no-token", None)
