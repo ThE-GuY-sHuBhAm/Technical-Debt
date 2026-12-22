@@ -2,8 +2,6 @@
 
 **Live demo:** [Open DebtArc on Render](https://tdea-demo.onrender.com/)
 
-DebtArc is the project name used for presentation. The existing Python package and CLI retain the `tdea` identifier, and the captured dashboard screens show the current TDEA interface.
-
 DebtArc analyzes how selected software-maintainability signals change across the Git history of a public GitHub repository. It focuses on Python source files and presents the results in a browser dashboard.
 
 A single code-quality report describes a repository at one point in time. DebtArc adds a historical view: it measures selected signals at analyzed commits, calculates a repository-level Debt Score for each commit, and makes changes easier to explore.
@@ -62,7 +60,7 @@ The comparison view is named **Research Comparison** in the dashboard navigation
 
 ## Screenshots
 
-These genuine screenshots capture the existing dashboard while it displays TDEA branding. They show a sample public repository; results depend on the repository analyzed.
+The DebtArc dashboard in dark mode, from submitting a repository to comparing results. The progress screen shows a local test repository.
 
 ### New analysis
 
@@ -94,7 +92,7 @@ These genuine screenshots capture the existing dashboard while it displays TDEA 
 
 ### Repository comparison
 
-![Two-repository comparison view](docs/screenshots/research-comparison.png)
+![Choose two repositories from the analysis history or submit two new ones](docs/screenshots/research-comparison.png)
 
 ## Technology stack
 
